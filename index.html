@@ -1,0 +1,2954 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>風大雷達</title>
+  <meta name="theme-color" content="#090e17" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="風大雷達" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj4KICA8cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjExMiIgZmlsbD0iIzA5MGUxNyIvPgogIDxjaXJjbGUgY3g9IjI1NiIgY3k9IjI1NiIgcj0iMTg1IiBmaWxsPSJub25lIiBzdHJva2U9IiMxZTJjNDAiIHN0cm9rZS13aWR0aD0iMTAiLz4KICA8Y2lyY2xlIGN4PSIyNTYiIGN5PSIyNTYiIHI9IjEzNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMzRkMzk5IiBzdHJva2Utd2lkdGg9IjE0IiBzdHJva2Utb3BhY2l0eT0iMC4zNSIvPgogIDxjaXJjbGUgY3g9IjI1NiIgY3k9IjI1NiIgcj0iMTg1IiBmaWxsPSJub25lIiBzdHJva2U9IiMzNGQzOTkiIHN0cm9rZS13aWR0aD0iMTgiIHN0cm9rZS1kYXNoYXJyYXk9IjI5MCA5MDAiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDxsaW5lIHgxPSIyNTYiIHkxPSIyNTYiIHgyPSIzODYiIHkyPSIxMjYiIHN0cm9rZT0iIzM0ZDM5OSIgc3Ryb2tlLXdpZHRoPSIxNiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgPGNpcmNsZSBjeD0iMjU2IiBjeT0iMjU2IiByPSIzNCIgZmlsbD0iIzM0ZDM5OSIvPgogIDxjaXJjbGUgY3g9IjM0OCIgY3k9IjE3NiIgcj0iMTYiIGZpbGw9IiNmODcxNzEiLz4KPC9zdmc+" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj4KICA8cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjExMiIgZmlsbD0iIzA5MGUxNyIvPgogIDxjaXJjbGUgY3g9IjI1NiIgY3k9IjI1NiIgcj0iMTg1IiBmaWxsPSJub25lIiBzdHJva2U9IiMxZTJjNDAiIHN0cm9rZS13aWR0aD0iMTAiLz4KICA8Y2lyY2xlIGN4PSIyNTYiIGN5PSIyNTYiIHI9IjEzNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMzRkMzk5IiBzdHJva2Utd2lkdGg9IjE0IiBzdHJva2Utb3BhY2l0eT0iMC4zNSIvPgogIDxjaXJjbGUgY3g9IjI1NiIgY3k9IjI1NiIgcj0iMTg1IiBmaWxsPSJub25lIiBzdHJva2U9IiMzNGQzOTkiIHN0cm9rZS13aWR0aD0iMTgiIHN0cm9rZS1kYXNoYXJyYXk9IjI5MCA5MDAiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDxsaW5lIHgxPSIyNTYiIHkxPSIyNTYiIHgyPSIzODYiIHkyPSIxMjYiIHN0cm9rZT0iIzM0ZDM5OSIgc3Ryb2tlLXdpZHRoPSIxNiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgPGNpcmNsZSBjeD0iMjU2IiBjeT0iMjU2IiByPSIzNCIgZmlsbD0iIzM0ZDM5OSIvPgogIDxjaXJjbGUgY3g9IjM0OCIgY3k9IjE3NiIgcj0iMTYiIGZpbGw9IiNmODcxNzEiLz4KPC9zdmc+" />
+  <link rel="manifest" href="manifest.json" />
+  <style>
+    :root {
+      --bg: #090e17;
+      --card-bg: #111a28;
+      --card-inner: #162235;
+      --border: #1e2c40;
+      --border-light: #2a3c54;
+      --text: #e2e8f0;
+      --text-muted: #7e8da0;
+      --text-sub: #94a3b8;
+      --accent-green: #34d399;
+      --accent-green-dim: rgba(52, 211, 153, 0.12);
+      --accent-green-border: rgba(52, 211, 153, 0.35);
+      --cyan: #38bdf8;
+      --tag-bg: #1c293d;
+      --tag-border: #283a54;
+      --danger: #f87171;
+      --warning: #fbbf24;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang TC", "Noto Sans TC", sans-serif; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: calc(90px + env(safe-area-inset-bottom, 0px));
+    }
+
+    .app-viewport {
+      width: 100%;
+      max-width: 520px;
+      min-height: 100vh;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      padding: 16px 14px 24px;
+    }
+
+    /* Top Bar */
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1.5px solid var(--accent-green);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent-green);
+    }
+    .brand-icon svg { width: 22px; height: 22px; stroke: currentColor; fill: none; }
+    .brand-title {
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      color: #ffffff;
+    }
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .action-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      color: var(--text-sub);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: all 0.2s;
+      touch-action: manipulation;
+    }
+    .action-btn:hover { border-color: var(--cyan); color: #fff; }
+    .action-btn.active { color: var(--accent-green); border-color: var(--accent-green); }
+
+    /* Read-Only Guest Mode Enforcement */
+    body.read-only-mode .admin-only,
+    body.read-only-mode .card-edit-hint,
+    body.read-only-mode .btn-card-del,
+    body.read-only-mode #fabMainBtn,
+    body.read-only-mode #stockDetailEditWrap,
+    body.read-only-mode #stockDetailAdminBtns {
+      display: none !important;
+    }
+    body.read-only-mode .broadcast-banner,
+    body.read-only-mode .radar-card {
+      cursor: default !important;
+    }
+
+    /* Signal Light Preset Grid in Broadcast Modal */
+    .signal-preset-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 6px;
+    }
+    .signal-preset-btn {
+      background: #0d1624;
+      border: 1px solid #26364d;
+      border-radius: 10px;
+      padding: 8px 10px;
+      color: #e2e8f0;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.15s;
+      touch-action: manipulation;
+    }
+    .signal-preset-btn:hover, .signal-preset-btn.selected {
+      border-color: #38bdf8;
+      background: #162438;
+    }
+    .sig-dots {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+    .sig-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+    .sig-dot.yellow { background: #facc15; box-shadow: 0 0 8px rgba(250, 204, 21, 0.85); }
+    .sig-dot.red    { background: #DB0030; box-shadow: 0 0 8px rgba(219, 0, 48, 0.85); }
+    .sig-dot.green  { background: #228B22; box-shadow: 0 0 8px rgba(34, 139, 34, 0.85); }
+    .sig-arrow { font-size: 0.72rem; color: #94a3b8; font-weight: 800; }
+
+    /* Broadcast Banner */
+    .broadcast-banner {
+      background: rgba(16, 32, 34, 0.95);
+      border: 1.5px solid rgba(52, 211, 153, 0.45);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      position: relative;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .broadcast-banner.sig-yellow {
+      background: rgba(38, 31, 14, 0.95);
+      border-color: rgba(250, 204, 21, 0.55);
+    }
+    .broadcast-banner.sig-red {
+      background: rgba(46, 12, 22, 0.95);
+      border-color: rgba(219, 0, 48, 0.75);
+    }
+    .broadcast-banner.sig-green {
+      background: rgba(14, 38, 18, 0.95);
+      border-color: rgba(34, 139, 34, 0.75);
+    }
+    .broadcast-banner:hover { border-color: var(--accent-green); }
+    .broadcast-banner.hidden { display: none; }
+    .broadcast-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .view-container { display: none; }
+    .view-container.active { display: flex; flex-direction: column; gap: 14px; }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .section-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #f1f5f9;
+      letter-spacing: 0.5px;
+    }
+    .date-badge {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #111d2e;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 4px 10px;
+      font-size: 0.78rem;
+      color: var(--text-sub);
+      cursor: pointer;
+      user-select: none;
+      touch-action: manipulation;
+    }
+    .date-badge svg { width: 14px; height: 14px; stroke: currentColor; fill: none; }
+
+    /* Quotes Toolbar for Today View */
+    .quotes-toolbar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .tool-btn {
+      background: #162235;
+      border: 1px solid var(--border-light);
+      border-radius: 16px;
+      padding: 4px 10px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #e2e8f0;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.15s;
+      touch-action: manipulation;
+    }
+    .tool-btn:hover { border-color: var(--cyan); color: #fff; }
+    .tool-btn.active-auto {
+      background: rgba(52, 211, 153, 0.16);
+      border-color: var(--accent-green);
+      color: var(--accent-green);
+    }
+    .auto-indicator {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #64748b;
+    }
+    .active-auto .auto-indicator {
+      background: #34d399;
+      box-shadow: 0 0 6px #34d399;
+      animation: pulse 1.8s infinite;
+    }
+    @keyframes pulse {
+      0% { opacity: 0.4; transform: scale(0.9); }
+      50% { opacity: 1; transform: scale(1.2); }
+      100% { opacity: 0.4; transform: scale(0.9); }
+    }
+
+    /* Radar Cards */
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .radar-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 12px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      min-height: 250px;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.15s;
+      touch-action: manipulation;
+    }
+    .radar-card:hover {
+      border-color: var(--accent-green-border);
+      background: #131f30;
+    }
+    .card-label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .card-edit-hint {
+      font-size: 0.7rem;
+      color: var(--cyan);
+      opacity: 0.85;
+    }
+
+    .market-content {
+      font-size: 1.02rem;
+      line-height: 1.55;
+      font-weight: 700;
+      color: var(--accent-green);
+      letter-spacing: 0.3px;
+      word-break: break-word;
+      white-space: pre-wrap;
+    }
+
+    .stock-group { margin-bottom: 10px; }
+    .stock-group-label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-sub);
+      margin-bottom: 6px;
+    }
+    .stock-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding-top: 4px;
+    }
+    .stock-pill {
+      background: #162235;
+      border: 1px solid var(--border-light);
+      border-radius: 18px;
+      padding: 6px 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #fff;
+      transition: border-color 0.15s, background 0.15s;
+      touch-action: manipulation;
+    }
+    .stock-pill:hover {
+      border-color: var(--accent-green);
+      background: #1c2c44;
+    }
+    .stock-pill.bull-pill { border-left: 3.5px solid #f87171; }
+    .stock-pill.bear-pill { border-left: 3.5px solid #34d399; }
+
+    /* Pro Stock Card Style for Today View */
+    .today-cards-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .pro-stock-card {
+      background: #111a28;
+      border: 1.5px solid #1e2c40;
+      border-radius: 12px;
+      padding: 14px 16px;
+      cursor: pointer;
+      transition: border-color 0.2s;
+      touch-action: manipulation;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    }
+    .pro-stock-card:hover { border-color: var(--accent-green); }
+    .psc-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px 10px;
+      margin-bottom: 8px;
+    }
+    .psc-left {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px 8px;
+      min-width: max-content;
+      flex: 1 1 auto;
+    }
+    .psc-title {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: #fff;
+      white-space: nowrap;
+    }
+    .psc-price-box {
+      text-align: right;
+    }
+    .psc-price {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #fff;
+    }
+    .psc-change {
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+    .psc-change.up { color: #f87171; }
+    .psc-change.down { color: #34d399; }
+
+    .psc-range-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #f1f5f9;
+      margin-top: 8px;
+    }
+    .psc-bar-wrap {
+      width: 100%;
+      height: 6px;
+      background: #1e293b;
+      border-radius: 3px;
+      margin: 14px 0 12px;
+      position: relative;
+      overflow: visible;
+    }
+    .psc-bar-fill {
+      height: 100%;
+      border-radius: 3px;
+      position: relative;
+      z-index: 2;
+    }
+    .psc-bar-dot {
+      position: absolute;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      z-index: 5;
+    }
+    .psc-dist-info {
+      font-size: 0.78rem;
+      color: var(--text-sub);
+      margin-top: 4px;
+      line-height: 1.45;
+    }
+
+    .psc-footer-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px dashed #1a273a;
+    }
+    .link-quote-btn {
+      color: var(--cyan);
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .link-quote-btn:hover { text-decoration: underline; }
+
+    .radar-card.bottom-card { min-height: 190px; }
+    .bullet-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .bullet-item {
+      font-size: 0.8rem;
+      line-height: 1.45;
+      color: #cbd5e1;
+      position: relative;
+      padding-left: 12px;
+      word-break: break-word;
+    }
+    .bullet-item::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* Stock Detail Card */
+    .stock-detail-view-card {
+      background: #0f1724;
+      border: 1.5px solid #1e2c40;
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      position: relative;
+    }
+    .stock-view-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .stock-view-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .pill-side-tag {
+      padding: 3px 8px;
+      border-radius: 5px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      line-height: 1;
+    }
+    .pill-side-tag.bull {
+      background: rgba(248, 113, 113, 0.18);
+      border: 1px solid #f87171;
+      color: #f87171;
+    }
+    .pill-side-tag.bear {
+      background: rgba(52, 211, 153, 0.18);
+      border: 1px solid #34d399;
+      color: #34d399;
+    }
+    .stock-view-code {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: 0.5px;
+    }
+    .stock-view-date-badge {
+      background: #1c293d;
+      color: #94a3b8;
+      font-size: 0.76rem;
+      padding: 3px 8px;
+      border-radius: 6px;
+      border: 1px solid #283a54;
+      font-weight: 500;
+    }
+    .btn-card-del {
+      border: 1px solid #f87171;
+      background: transparent;
+      color: #f87171;
+      font-size: 0.82rem;
+      padding: 4px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.15s;
+      touch-action: manipulation;
+    }
+    .btn-card-del:hover {
+      background: #f87171;
+      color: #fff;
+    }
+    .stock-view-notes {
+      font-size: 0.96rem;
+      color: #cbd5e1;
+      margin: 8px 0 10px;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .stock-view-updated {
+      font-size: 0.74rem;
+      color: #64748b;
+      margin-top: 6px;
+    }
+
+    /* Images Gallery View */
+    .search-bar-wrap {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .search-input {
+      flex: 1;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      color: #fff;
+      font-size: 0.9rem;
+    }
+    .search-input:focus { outline: none; border-color: var(--accent-green); }
+
+    .img-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .img-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: border-color 0.2s;
+      touch-action: manipulation;
+    }
+    .img-card:hover { border-color: var(--accent-green); }
+    .img-card-thumb {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      background: #060911;
+      border-bottom: 1px solid var(--border);
+    }
+    .img-card-body { padding: 12px; }
+    .img-card-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 4px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .img-card-date { font-size: 0.75rem; color: var(--text-muted); }
+    .img-card-notes { font-size: 0.82rem; color: var(--text-sub); margin-top: 6px; line-height: 1.4; }
+
+    /* Floating Button */
+    .fab-btn {
+      position: fixed;
+      right: calc(50% - 240px);
+      bottom: 84px;
+      background: #34d399;
+      color: #062319;
+      border: none;
+      border-radius: 24px;
+      padding: 10px 18px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      box-shadow: 0 4px 16px rgba(52, 211, 153, 0.4);
+      z-index: 80;
+      transition: transform 0.15s, background 0.15s;
+      touch-action: manipulation;
+    }
+    @media (max-width: 520px) {
+      .fab-btn { right: 16px; }
+    }
+    .fab-btn:hover { background: #4ade80; transform: translateY(-2px); }
+    .fab-btn svg { width: 16px; height: 16px; stroke: currentColor; stroke-width: 3; fill: none; }
+
+    /* Bottom Navigation Bar */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 520px;
+      background: #0d1522;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      padding: 8px 0 calc(10px + env(safe-area-inset-bottom, 0px));
+      z-index: 90;
+    }
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 0.68rem;
+      background: none;
+      min-width: 0;
+      border: none;
+      flex: 1;
+      padding: 6px 0;
+      transition: color 0.15s;
+      touch-action: manipulation;
+    }
+    .nav-item svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 1.8; }
+    .nav-item.active { color: var(--accent-green); }
+    .nav-item.active svg { stroke: var(--accent-green); }
+
+    /* Modals & Overlays */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.8);
+      backdrop-filter: blur(4px);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal-box {
+      background: #111c2b;
+      border: 1px solid var(--border-light);
+      border-radius: 16px;
+      width: 100%;
+      max-width: 440px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 20px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
+    }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+    }
+    .modal-title { font-size: 1.1rem; font-weight: 700; color: #fff; }
+    .modal-close {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 1.4rem;
+      cursor: pointer;
+      padding: 4px 8px;
+      line-height: 1;
+      touch-action: manipulation;
+    }
+    .modal-close:hover { color: #fff; }
+
+    .form-group { margin-bottom: 14px; }
+    .form-group label {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--text-sub);
+      margin-bottom: 6px;
+      font-weight: 500;
+    }
+    .form-input, .form-textarea, .form-select {
+      width: 100%;
+      background: #090e17;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 12px;
+      color: #fff;
+      font-size: 0.9rem;
+    }
+    .form-input:focus, .form-textarea:focus, .form-select:focus {
+      outline: none;
+      border-color: var(--accent-green);
+    }
+    .form-textarea { min-height: 80px; resize: vertical; }
+
+    .file-drop-zone {
+      border: 2px dashed var(--border-light);
+      border-radius: 10px;
+      padding: 20px;
+      text-align: center;
+      cursor: pointer;
+      background: #0c1522;
+      transition: border-color 0.2s;
+      touch-action: manipulation;
+    }
+    .file-drop-zone:hover { border-color: var(--accent-green); }
+    .file-drop-zone p { font-size: 0.85rem; color: var(--text-sub); margin-top: 6px; }
+
+    .btn-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 18px;
+    }
+    .btn {
+      flex: 1;
+      padding: 10px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      touch-action: manipulation;
+    }
+    .btn-submit { background: var(--accent-green); color: #042014; }
+    .btn-submit:hover { background: #4ade80; }
+    .btn-cancel { background: #1f2c3f; color: var(--text-sub); }
+    .btn-cancel:hover { background: #283950; color: #fff; }
+    .btn-danger-lite { background: transparent; border: 1px solid var(--danger); color: var(--danger); }
+    .btn-danger-lite:hover { background: var(--danger); color: #fff; }
+
+    /* Lightbox & Zoom Toolbar Styles */
+    .lightbox-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.96);
+      z-index: 150;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 10px 16px;
+      overflow-y: auto;
+    }
+    .lightbox-overlay.open { display: flex; }
+
+    .lightbox-content-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+      max-width: 620px;
+      height: 100%;
+      justify-content: space-between;
+    }
+
+    .zoom-toolbar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      background: rgba(17, 28, 43, 0.95);
+      padding: 6px 14px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      z-index: 200;
+    }
+    .zoom-btn {
+      background: #1e293b;
+      color: #fff;
+      border: 1px solid var(--border-light);
+      border-radius: 6px;
+      padding: 5px 12px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      font-weight: 600;
+      touch-action: manipulation;
+    }
+    .zoom-btn:hover { background: var(--accent-green); color: #042014; }
+    .zoom-level-text {
+      font-size: 0.8rem;
+      color: var(--accent-green);
+      font-weight: 700;
+      min-width: 44px;
+      text-align: center;
+    }
+
+    .lightbox-img-container {
+      width: 100%;
+      height: 52vh;
+      max-height: 52vh;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #060911;
+      position: relative;
+      touch-action: none;
+      user-select: none;
+      cursor: grab;
+    }
+    .lightbox-img-container.dragging { cursor: grabbing; }
+
+    .lightbox-img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      transform-origin: center center;
+      user-select: none;
+      -webkit-user-drag: none;
+      pointer-events: none;
+    }
+
+    .zoom-hint {
+      position: absolute;
+      bottom: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(0, 0, 0, 0.75);
+      color: #94a3b8;
+      font-size: 0.72rem;
+      padding: 3px 10px;
+      border-radius: 12px;
+      pointer-events: none;
+      white-space: nowrap;
+    }
+
+    .lightbox-info {
+      margin-top: 10px;
+      text-align: center;
+      width: 100%;
+      z-index: 200;
+    }
+    .lightbox-title { font-size: 1.05rem; font-weight: 700; color: #fff; margin-bottom: 2px; }
+    .lightbox-notes { font-size: 0.82rem; color: var(--text-sub); max-height: 50px; overflow-y: auto; }
+
+    .sync-status-indicator {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #0c1624;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      margin-bottom: 14px;
+      border: 1px solid var(--border);
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--text-muted);
+    }
+    .dot.green { background: #34d399; box-shadow: 0 0 8px #34d399; }
+    .dot.yellow { background: #facc15; }
+    .dot.red { background: #f87171; }
+
+    #toast {
+      position: fixed;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px solid var(--accent-green);
+      color: #f1f5f9;
+      padding: 8px 18px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      display: none;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.5);
+      z-index: 300;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-viewport">
+    <header class="top-bar">
+      <div class="brand">
+        <div class="brand-icon">
+          <svg viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="9" stroke-width="1.8"></circle>
+            <path d="M12 3 A9 9 0 0 1 21 12" stroke-width="2.2" stroke-linecap="round"></path>
+            <circle cx="12" cy="12" r="3" stroke-width="1.8"></circle>
+          </svg>
+        </div>
+        <div class="brand-title">風大雷達 <span style="font-size:0.65rem; font-weight:600; color:#64748b; vertical-align:middle;">v77</span></div>
+        <button type="button" class="tool-btn admin-only" style="padding:4px 10px; font-size:0.76rem; border-color:rgba(52,211,153,0.45); color:#34d399;" onclick="openBroadcastEdit()" title="編輯戰情廣播">📢 廣播</button>
+      </div>
+      <div class="top-actions">
+        <button type="button" class="action-btn" id="btnSyncNow" title="同步雲端" onclick="pullFromCloud()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 2v6h-6M3 12a9 9 0 0 1 15-6.7L21 8M3 22v-6h6M21 12a9 9 0 0 1-15 6.7L3 16"/>
+          </svg>
+        </button>
+        <button type="button" class="action-btn" id="btnDatePicker" title="選擇日期" onclick="openDateModal()">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+            <line x1="16" y1="2" x2="16" y2="6"></line>
+            <line x1="8" y1="2" x2="8" y2="6"></line>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+          </svg>
+        </button>
+        <button type="button" class="action-btn" id="btnOpenSettings" title="雲端設定" onclick="openModal('settingsModal')">
+          <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l-.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0l2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09A1.65 1.65 0 0 0 19.4 15z"></path></svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="broadcast-banner" id="broadcastBanner" style="padding:9px 12px; margin-bottom:12px;" onclick="openBroadcastEdit()" title="點擊編輯燈號">
+      <div class="broadcast-head" style="align-items:center; justify-content:space-between; gap:8px;">
+        <div id="bcContentDisplay" style="display:flex; align-items:center; justify-content:space-between; gap:8px; width:100%; flex-wrap:wrap; font-size:0.88rem; color:#e2e8f0;"></div>
+        <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
+          <button type="button" class="tool-btn" style="padding:3px 9px; font-size:0.74rem; border-color:rgba(148,163,184,0.4); color:#cbd5e1;" onclick="event.stopPropagation(); openSignalHistoryModal()" title="查看燈號變化紀錄">歷程</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- VIEW 1: TODAY -->
+    <div class="view-container" id="viewToday">
+      <div class="section-header">
+        <div class="section-title">今日追蹤標的</div>
+        <div class="quotes-toolbar">
+          <button type="button" class="tool-btn" id="btnManualUpdate" onclick="fetchTwseQuotes(true)" title="立即抓取證交所即時行情">
+            <span>🔄 立即更新</span>
+          </button>
+          <button type="button" class="tool-btn" id="btnToggleAutoUpdate" onclick="toggleAutoUpdate()" title="開啟或關閉每15秒自動更新">
+            <span class="auto-indicator"></span>
+            <span id="autoUpdateText">自動更新：關閉</span>
+          </button>
+          <div class="date-badge" onclick="openDateModal()">
+            <span style="color:#f87171;">📌</span>
+            <span id="todayBadgeDateText">今日行情</span>
+            <svg viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
+          </div>
+        </div>
+      </div>
+      <div class="today-cards-list" id="todayCardsContainer"></div>
+    </div>
+
+    <!-- VIEW 0: Independent Watchlist -->
+    <div class="view-container" id="viewWatchlist">
+      <div class="section-header">
+        <div class="section-title">⭐ 獨立自選觀察區</div>
+        <div class="quotes-toolbar">
+          <button type="button" class="tool-btn" onclick="fetchWatchlistQuotes(true)">🔄 更新報價</button>
+          <button type="button" class="btn btn-submit admin-only" style="padding: 5px 12px; font-size:0.78rem;" onclick="openModal('addWatchlistModal')">+ 新增自選</button>
+        </div>
+      </div>
+      <div style="font-size:0.76rem; color:var(--text-muted); margin-top:-6px; margin-bottom:4px;">
+        此清單與「今日」及「雷達」完全獨立，互不同步連動。
+      </div>
+      <div class="today-cards-list" id="watchlistCardsContainer"></div>
+    </div>
+
+    <!-- VIEW 2: RADAR Dashboard -->
+    <div class="view-container active" id="viewRadar">
+      <div class="section-header">
+        <div class="section-title">當期研究判讀</div>
+        <div class="date-badge" onclick="openDateModal()">
+          <span style="color:#f87171;">📌</span>
+          <span id="badgeDateText">當期講義 · 日稿</span>
+          <svg viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
+        </div>
+      </div>
+
+      <main class="dashboard-grid">
+        <section class="radar-card" onclick="openMarketEdit()" title="點擊編輯市場方向">
+          <div class="card-label">
+            <span>風大最近市場方向</span>
+            <span class="card-edit-hint">✏️ 點擊編輯</span>
+          </div>
+          <div class="market-content" id="marketDisplay"></div>
+        </section>
+
+        <section class="radar-card">
+          <div class="card-label">
+            <span>風大現在看什麼</span>
+            <span style="font-size:0.7rem; color:var(--text-muted);">點標的看細項/修改</span>
+          </div>
+          <div class="stock-group">
+            <div class="stock-group-label">多方：</div>
+            <div class="stock-tags" id="bullStockTags"></div>
+          </div>
+          <div class="stock-group" style="margin-top: 10px;">
+            <div class="stock-group-label">空方：</div>
+            <div class="stock-tags" id="bearStockTags"></div>
+          </div>
+        </section>
+
+        <section class="radar-card bottom-card" onclick="openAiModal()" title="點擊編輯 AI 短線分析">
+          <div class="card-label">
+            <span>AI</span>
+            <span class="card-edit-hint">✏️ 點擊編輯</span>
+          </div>
+          <ul class="bullet-list" id="aiListDisplay"></ul>
+        </section>
+
+        <section class="radar-card bottom-card" onclick="openRiskModal()" title="點擊編輯風險提示">
+          <div class="card-label">
+            <span>有什麼風險</span>
+            <span class="card-edit-hint">✏️ 點擊編輯</span>
+          </div>
+          <ul class="bullet-list" id="riskListDisplay"></ul>
+        </section>
+      </main>
+    </div>
+
+    <!-- VIEW 4: History Records -->
+    <div class="view-container" id="viewHistory">
+      <div class="section-header">
+        <div class="section-title">📜 歷史紀錄資料庫</div>
+        <span style="font-size:0.78rem; color:var(--text-muted);" id="historyCountLabel">共 0 筆紀錄</span>
+      </div>
+
+      <div style="display:flex; gap:6px; margin-bottom:10px;">
+        <button type="button" id="tabHistStocks" class="tool-btn active-auto" style="flex:1; justify-content:center; padding:8px 6px; font-size:0.8rem;" onclick="switchHistorySubTab('stocks')">📌 停止追蹤標的</button>
+        <button type="button" id="tabHistMarket" class="tool-btn" style="flex:1; justify-content:center; padding:8px 6px; font-size:0.8rem;" onclick="switchHistorySubTab('market')">🧭 市場方向歷程</button>
+        <button type="button" id="tabHistReminders" class="tool-btn" style="flex:0.82; justify-content:center; padding:8px 6px; font-size:0.8rem;" onclick="switchHistorySubTab('reminders')">🔔 提醒</button>
+      </div>
+
+      <div id="subViewHistStocks">
+        <div class="search-bar-wrap">
+          <input class="search-input" id="historySearchInput" placeholder="🔍 搜尋歷史代號、名稱或備註（例：2330、台泥）..." oninput="renderHistory()" />
+        </div>
+        <div class="today-cards-list" id="historyCardsContainer"></div>
+      </div>
+
+      <div id="subViewHistMarket" style="display:none;">
+        <div class="search-bar-wrap">
+          <input class="search-input" id="marketHistSearch" placeholder="🔍 搜尋市場方向日期或關鍵字..." oninput="renderMarketHistoryList()" />
+        </div>
+        <div class="today-cards-list" id="marketHistoryContainer"></div>
+      </div>
+
+      <div id="subViewHistReminders" style="display:none;">
+        <div class="search-bar-wrap" style="margin-bottom:10px;">
+          <input class="search-input" id="reminderSearchInput" placeholder="🔍 搜尋提醒文字或日期..." oninput="renderRemindersList()" />
+          <button type="button" class="btn btn-submit admin-only" style="flex:0 0 auto; padding:0 14px; font-size:0.82rem; white-space:nowrap;" onclick="openReminderModal()">＋ 新增提醒</button>
+        </div>
+        <div class="today-cards-list" id="remindersCardsContainer"></div>
+      </div>
+    </div>
+
+    <!-- VIEW 3: Images Library -->
+    <div class="view-container" id="viewImages">
+      <div class="section-header" style="flex-wrap:wrap; gap:8px;">
+        <div class="section-title">📷 看盤截圖圖片庫</div>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-submit admin-only" style="padding:6px 12px; font-size:0.78rem;" onclick="openModal('uploadImageModal')">+ 上傳截圖</button>
+        </div>
+      </div>
+
+      <div class="search-bar-wrap">
+        <input class="search-input" id="imgSearchInput" placeholder="🔍 搜尋截圖名稱或備註..." oninput="renderImageList()" />
+      </div>
+
+      <div class="img-grid" id="imgGridContainer"></div>
+    </div>
+
+    <!-- VIEW 5: Files Library -->
+    <div class="view-container" id="viewFiles">
+      <div class="section-header" style="flex-wrap:wrap; gap:8px;">
+        <div class="section-title">📁 雲端講義檔案庫</div>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button type="button" class="tool-btn" style="padding:6px 10px; font-size:0.78rem;" onclick="openClubDriveFolder()">📂 咖啡會資料夾</button>
+          <button type="button" class="btn btn-submit admin-only" style="padding:6px 12px; font-size:0.78rem; background:#34d399; color:#042014;" onclick="openAddDocIndexModal()">＋ 新增索引</button>
+          <button type="button" class="btn btn-submit admin-only" style="padding:6px 12px; font-size:0.78rem; background:#38bdf8; color:#041e2c;" onclick="openModal('uploadDocModal')">📤 上傳 Word/PDF</button>
+        </div>
+      </div>
+
+      <div class="search-bar-wrap">
+        <input class="search-input" id="fileSearchInput" placeholder="🔍 搜尋講義標題、年份或重點摘要..." oninput="renderFileList()" />
+      </div>
+
+      <div class="img-grid" id="fileGridContainer"></div>
+    </div>
+
+    <button type="button" class="fab-btn" id="fabMainBtn" onclick="openModal('addStockModal')">
+      <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+      新增標的
+    </button>
+
+    <nav class="bottom-nav">
+      <button type="button" class="nav-item" id="navBtnWatchlist" onclick="switchNav('watchlist')">
+        <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+        <span>自選</span>
+      </button>
+      <button type="button" class="nav-item" id="navBtnToday" onclick="switchNav('today')">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+        <span>今日</span>
+      </button>
+      <button type="button" class="nav-item active" id="navBtnRadar" onclick="switchNav('radar')">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a10 10 0 0 1 10 10"></path><circle cx="12" cy="12" r="3"></circle></svg>
+        <span>雷達</span>
+      </button>
+      <button type="button" class="nav-item" id="navBtnHistory" onclick="switchNav('history')">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+        <span>歷程</span>
+      </button>
+      <button type="button" class="nav-item" id="navBtnImages" onclick="switchNav('images')">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+        <span>圖片庫</span>
+      </button>
+      <button type="button" class="nav-item" id="navBtnFiles" onclick="switchNav('files')">
+        <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+        <span>檔案庫</span>
+      </button>
+    </nav>
+  </div>
+
+  <div id="toast">已同步完成</div>
+
+  <!-- 1. Stock Detail & Edit Modal -->
+  <div class="modal-overlay" id="stockDetailModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div class="modal-title">標的詳情與修改</div>
+        <button type="button" class="modal-close" onclick="closeModal('stockDetailModal')">&times;</button>
+      </div>
+
+      <div class="stock-detail-view-card" id="stockCardDisplay">
+        <div class="stock-view-head">
+          <div class="stock-view-left">
+            <span class="pill-side-tag" id="viewSideTag">多方</span>
+            <span class="stock-view-code" id="viewStockCodeName">2330</span>
+            <span class="stock-view-date-badge" id="viewStartDateBadge">起追日：2026-11-10</span>
+          </div>
+          <div id="stockDetailAdminBtns" class="admin-only" style="display:flex; gap:6px; align-items:center;">
+            <button type="button" style="background:rgba(251,191,36,0.16); color:#fbbf24; border:1px solid rgba(251,191,36,0.45); border-radius:8px; padding:4px 10px; font-size:0.75rem; font-weight:700; cursor:pointer;" onclick="stopTrackingActiveStock()">⏸ 停止追蹤</button>
+            <button type="button" class="btn-card-del" onclick="removeActiveStock()">刪除</button>
+          </div>
+        </div>
+        <div id="viewStockPriceLine" style="display:flex; justify-content:space-between; align-items:center; margin:8px 0;">
+          <span id="viewStockPrice" style="font-size:1.1rem; font-weight:800; color:#fff;"></span>
+          <span id="viewStockChange" style="font-size:0.85rem; font-weight:700;"></span>
+        </div>
+        <div id="viewStockLevels" style="display:flex; justify-content:space-between; font-size:0.75rem; color:var(--text-sub); margin-top:6px;"></div>
+        <div id="viewStockBarWrap" class="psc-bar-wrap" style="display:none;">
+          <div id="viewStockBarFill" class="psc-bar-fill" style="width:50%;"></div>
+        </div>
+        <div class="stock-view-notes" id="viewStockNotes"></div>
+        <div class="stock-view-updated" id="viewStockUpdated"></div>
+      </div>
+
+      <div id="stockDetailEditWrap" class="admin-only" style="background:#0a121e; border:1px solid #1e2c40; border-radius:10px; padding:14px; margin-top:10px;">
+        <div style="font-size:0.88rem; font-weight:700; color:#38bdf8; margin-bottom:12px; display:flex; align-items:center; gap:6px;">
+          <span>✏️ 修改內容</span>
+        </div>
+        <div style="display:flex; gap:10px;">
+          <div class="form-group" style="flex:1;">
+            <label>多空方向</label>
+            <select class="form-select" id="editStockSide">
+              <option value="多方">多方</option>
+              <option value="空方">空方</option>
+            </select>
+          </div>
+          <div class="form-group" style="flex:1.2;">
+            <label>市場類型</label>
+            <select class="form-select" id="editStockMarketType">
+              <option value="auto">自動判讀</option>
+              <option value="TW_FUT">台灣期貨</option>
+              <option value="TW_STOCK">台股現貨 / ETF</option>
+              <option value="US_STOCK">美股 / ADR</option>
+            </select>
+          </div>
+        </div>
+        <div style="display:flex; gap:10px;">
+          <div class="form-group" style="flex:1;">
+            <label>股票代號</label>
+            <input class="form-input" id="editStockCode" />
+          </div>
+          <div class="form-group" style="flex:1.2;">
+            <label>股票名稱</label>
+            <input class="form-input" id="editStockName" />
+          </div>
+        </div>
+        <div style="display:flex; gap:10px;">
+          <div class="form-group" style="flex:1;">
+            <label>現價 / 正常盤 (選填)</label>
+            <input class="form-input" id="editStockPrice" />
+          </div>
+          <div class="form-group" style="flex:1;">
+            <label>漲跌幅 % (選填)</label>
+            <input class="form-input" id="editStockChange" />
+          </div>
+        </div>
+        <div style="display:flex; gap:10px;">
+          <div class="form-group" style="flex:1.2;">
+            <label style="color:#d8b4fe; font-weight:700;">隔夜/延長價 (選填)</label>
+            <input class="form-input" id="editStockExtPrice" />
+          </div>
+          <div class="form-group" style="flex:1;">
+            <label style="color:#d8b4fe; font-weight:700;">延長時段</label>
+            <select class="form-select" id="editStockExtSession">
+              <option value="">自動判斷</option>
+              <option value="隔夜">隔夜</option>
+              <option value="盤前">盤前</option>
+              <option value="盤後">盤後</option>
+            </select>
+          </div>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <div class="form-group" style="flex:1;">
+            <label style="color:#34d399; font-weight:700;">撐 (支撐)</label>
+            <input class="form-input" id="editStockSupport" />
+          </div>
+          <div class="form-group" style="flex:1;">
+            <label style="color:#fbbf24; font-weight:700;">壓 (壓力)</label>
+            <input class="form-input" id="editStockResistance" />
+          </div>
+          <div class="form-group" style="flex:1;">
+            <label style="color:#f87171; font-weight:700;">目標價</label>
+            <input class="form-input" id="editStockTarget" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>起追日</label>
+          <input type="date" class="form-input" id="editStockStartDate" />
+        </div>
+        <div class="form-group">
+          <label>備註說明／觀察重點</label>
+          <textarea class="form-textarea" id="editStockNotes" style="min-height:75px;"></textarea>
+        </div>
+        <div class="btn-row" style="margin-top:12px;">
+          <button type="button" class="btn btn-cancel" onclick="closeModal('stockDetailModal')">取消</button>
+          <button type="button" class="btn btn-submit" onclick="saveEditedStock()">儲存修改</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Market Edit Modal -->
+  <div class="modal-overlay" id="marketModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div class="modal-title">編輯風大市場方向</div>
+        <button type="button" class="modal-close" onclick="closeModal('marketModal')">&times;</button>
+      </div>
+      <div class="form-group">
+        <label>市場方向判讀內容：</label>
+        <div style="margin-bottom:8px;">
+          <label style="font-size:0.78rem; color:var(--text-sub); display:block; margin-bottom:4px;">更新日期</label>
+          <input type="date" class="search-input" id="editMarketDate" style="padding:6px 10px; font-size:0.85rem;" />
+        </div>
+        <textarea class="form-textarea" style="min-height: 120px;" id="editMarketText"></textarea>
+      </div>
+      <div class="btn-row">
+        <button type="button" class="btn btn-cancel" onclick="closeModal('marketModal')">取消</button>
+        <button type="button" class="btn btn-submit" onclick="submitMarket()">儲存更新</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. Bullet List Modal -->
+  <div class="modal-overlay" id="bulletListModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div class="modal-title" id="bulletModalTitle">編輯分析內容</div>
+        <button type="button" class="modal-close" onclick="closeModal('bulletListModal')">&times;</button>
+      </div>
+      <div id="bulletItemsContainer" style="display:flex; flex-direction:column; gap:8px; margin-bottom: 16px;"></div>
+      <div class="form-group">
+        <label id="bulletAddLabel">新增一條項目：</label>
+        <input class="form-input" id="newBulletText" placeholder="輸入條目文字..." />
+      </div>
+      <div class="btn-row">
+        <button type="button" class="btn btn-cancel" onclick="closeModal('bulletListModal')">完成</button>
+        <button type="button" class="btn btn-submit" onclick="addBulletItem()">＋ 新增項目</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit Signal History Modal -->
+  <div class="modal-overlay" id="editSignalHistoryModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div class="modal-title">修改燈號歷程紀錄</div>
+        <button type="button" class="modal-close" onclick="closeModal('editSignalHistoryModal')">&times;</button>
+      </div>
+      <div style="display:flex; gap:10px;">
+        <div class="form-group" style="flex:1;">
+          <label>變燈號日期（起始日）：</label>
+          <input type="date" class="form-input" id="editHistSigDate" />
+        </div>
+        <div class="form-group" style="flex:1;">
+          <label>終止日期（可留空）：</label>
+          <div style="display:flex; gap:4px; align-items:center;">
+            <input type="date" class="form-input" id="editHistSigEndDate" style="flex:1;" />
+            <button type="button" class="tool-btn" style="padding:8px 8px; font-size:0.72rem; white-space:nowrap;" onclick="document.getElementById('editHistSigEndDate').value=''">清除</button>
+          </div>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>燈號內容：</label>
+        <input class="form-input" id="editHistSigContent" />
+      </div>
+      <div class="btn-row">
+        <button type="button" class="btn btn-cancel" onclick="closeModal('editSignalHistoryModal')">取消</button>
+        <button type="button" class="btn btn-submit" onclick="saveEditedSignalHistory()">儲存修改</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Signal History Modal -->
+  <div class="modal-overlay" id="signalHistoryModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div class="modal-title">燈號變化紀錄</div>
+        <button type="button" class="modal-close" onclick="closeModal('signalHistoryModal')">&times;</button>
+      </div>
+      <div id="signalHistoryListContainer" style="display:flex; flex-direction:column; gap:8px; max-height:65vh; overflow-y:auto;"></div>
+    </div>
+  </div>
+
+  <!-- 4. Broadcast Edit Modal -->
+  <div class="modal-overlay" id="broadcastModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div class="modal-title">編輯最新戰情燈號與廣播</div>
+        <button type="button" class="modal-close" onclick="closeModal('broadcastModal')">&times;</button>
+      </div>
+      <div class="form-group">
+        <label>快速選擇盤勢燈號：</label>
+        <div class="signal-preset-grid" id="signalPresetGrid">
+          <button type="button" class="signal-preset-btn" data-sig="yellow" onclick="selectBroadcastSignal('yellow')">
+            <span class="sig-dots"><span class="sig-dot yellow"></span></span>
+            <span>黃燈 (整理)</span>
+          </button>
+          <button type="button" class="signal-preset-btn" data-sig="red" onclick="selectBroadcastSignal('red')">
+            <span class="sig-dots"><span class="sig-dot red"></span></span>
+            <span>紅燈 (空方)</span>
+          </button>
+          <button type="button" class="signal-preset-btn" data-sig="green" onclick="selectBroadcastSignal('green')">
+            <span class="sig-dots"><span class="sig-dot green"></span></span>
+            <span>綠燈 (多頭)</span>
+          </button>
+          <button type="button" class="signal-preset-btn" data-sig="yellow_to_green" onclick="selectBroadcastSignal('yellow_to_green')">
+            <span class="sig-dots"><span class="sig-dot yellow"></span><span class="sig-arrow">➔</span><span class="sig-dot green"></span></span>
+            <span>黃轉綠 (整理完要變多)</span>
+          </button>
+          <button type="button" class="signal-preset-btn" data-sig="green_to_red" onclick="selectBroadcastSignal('green_to_red')">
+            <span class="sig-dots"><span class="sig-dot green"></span><span class="sig-arrow">➔</span><span class="sig-dot red"></span></span>
+            <span>綠轉紅 (多方結束，要殺盤了)</span>
+          </button>
+          <button type="button" class="signal-preset-btn" data-sig="yellow_to_red" onclick="selectBroadcastSignal('yellow_to_red')">
+            <span class="sig-dots"><span class="sig-dot yellow"></span><span class="sig-arrow">➔</span><span class="sig-dot red"></span></span>
+            <span>黃轉紅 (整理完要往下)</span>
+          </button>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>廣播標題：</label>
+        <input class="form-input" id="editBcTitle" />
+      </div>
+      <div style="display:flex; gap:10px;">
+        <div class="form-group" style="flex:1;">
+          <label>變燈號日期（起始日）：</label>
+          <input type="date" class="form-input" id="editBcSignalDate" />
+        </div>
+        <div class="form-group" style="flex:1;">
+          <label>終止日期（選填）：</label>
+          <input type="date" class="form-input" id="editBcEndDate" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label>燈號說明 / 補充廣播內文：</label>
+        <textarea class="form-textarea" id="editBcContent" style="min-height:78px;"></textarea>
+      </div>
+      <div class="btn-row">
+        <button type="button" class="btn btn-cancel" onclick="closeModal('broadcastModal')">取消</button>
+        <button type="button" class="btn btn-submit" onclick="submitBroadcast()">發布燈號廣播</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. Add Stock Modal -->
+  <div class="modal-overlay" id="addStockModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div class="modal-title">新增標的</div>
+        <button type="button" class="modal-close" onclick="closeModal('addStockModal')">&times;</button>
+      </div>
+      <div style="display:flex; gap:10px;">
+        <div class="form-group" style="flex:1;">
+          <label>多空方向</label>
+          <select class="form-select" id="newStockSide">
+            <option value="多方">多方</option>
+            <option value="空方">空方</option>
+          </select>
+        </div>
+        <div class="form-group" style="flex:1.2;">
+          <label>市場類型</label>
+          <select class="form-select" id="newStockMarketType">
+            <option value="auto">自動判讀</option>
+            <option value="TW_FUT">台灣期貨</option>
+            <option value="TW_STOCK">台股現貨 / ETF</option>
+            <option value="US_STOCK">美股 / ADR</option>
+          </select>
+        </div>
+      </div>
+      <div style="display:flex; gap:10px;">
+        <div class="form-group" style="flex:1;">
+          <label>股票代號</label>
+          <input class="form-input" id="newStockCode" placeholder="例如：8234" />
+        </div>
+        <div class="form-group" style="flex:1.2;">
+          <label>股票名稱</label>
+          <input class="form-input" id="newStockName" placeholder="例如：新漢 (可選填)" />
+        </div>
+      </div>
+      <div style="display:flex; gap:10px;">
+        <div class="form-group" style="flex:1;">
+          <label>現價 (選填)</label>
+          <input class="form-input" id="newStockPrice" />
+        </div>
+        <div class="form-group" style="flex:1;">
+          <label>漲跌幅 % (選填)</label>
+          <input class="form-input" id="newStockChange" />
+        </div>
+      </div>
+      <div style="display:flex; gap:10px;">
+        <div class="form-group" style="flex:1;">
+          <label style="color:#fbbf24; font-weight:700;">壓 (壓力點位)</label>
+          <input class="form-input" id="newStockResistance" />
+        </div>
+        <div class="form-group" style="flex:1;">
+          <label style="color:#34d399; font-weight:700;">撐 (支撐點位)</label>
+          <input class="form-input" id="newStockSupport" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label>起追日 (預設帶入今日)</label>
+        <input type="date" class="form-input" id="newStockDate" />
+      </div>
+      <div class="form-group">
+        <label>備註說明／觀察重點／防守點</label>
+        <textarea class="form-textarea" id="newStockNotes"></textarea>
+      </div>
+      <div class="btn-row">
+        <button type="button" class="btn btn-cancel" onclick="closeModal('addStockModal')">取消</button>
+        <button type="button" class="btn btn-submit" onclick="submitStock()">加入清單</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6B. Upload Word/PDF Modal -->
+  <div class="modal-overlay" id="uploadDocModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div class="modal-title">📤 上傳 Word / PDF 講義至雲端</div>
+        <button type="button" class="modal-close" onclick="closeModal('uploadDocModal')">&times;</button>
+      </div>
+      <div class="form-group">
+        <label>選擇講義檔案（支援 .doc, .docx, .pdf，上限 15MB）</label>
+        <div class="file-drop-zone" onclick="document.getElementById('docFileInput').click()">
+          <p id="docFileNamePreview">點擊此處選擇 Word 或 PDF 檔案</p>
+        </div>
+        <input type="file" id="docFileInput" accept=".doc,.docx,.pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/pdf" style="display:none;" onchange="handleDocFileSelected(this)" />
+      </div>
+      <div class="form-group">
+        <label>歸檔年份資料夾</label>
+        <input class="form-input" id="docSubFolder" value="115" />
+      </div>
+      <div class="form-group">
+        <label>講義標題</label>
+        <input class="form-input" id="docUploadTitle" />
+      </div>
+      <div class="form-group">
+        <label>重點摘要／關鍵字備註</label>
+        <textarea class="form-textarea" id="docUploadNotes"></textarea>
+      </div>
+      <div class="btn-row">
+        <button type="button" class="btn btn-cancel" onclick="closeModal('uploadDocModal')">取消</button>
+        <button type="button" class="btn btn-submit" id="btnSubmitDoc" onclick="submitDocToDrive()">開始上傳至雲端</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6C. Add Doc Index Modal -->
+  <div class="modal-overlay" id="addDocIndexModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div class="modal-title">📝 新增雲端講義索引</div>
+        <button type="button" class="modal-close" onclick="closeModal('addDocIndexModal')">&times;</button>
+      </div>
+      <div class="form-group">
+        <label>講義標題 <span style="color:#f87171;">*</span></label>
+        <input class="form-input" id="idxDocTitle" />
+      </div>
+      <div style="display:flex; gap:10px;">
+        <div class="form-group" style="flex:1;">
+          <label>歸檔年份標籤</label>
+          <input class="form-input" id="idxDocSubFolder" value="115" />
+        </div>
+        <div class="form-group" style="flex:1.2;">
+          <label>講義日期</label>
+          <input type="date" class="form-input" id="idxDocDate" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label>重點摘要／關鍵字簡介</label>
+        <textarea class="form-textarea" id="idxDocNotes" style="min-height:95px;"></textarea>
+      </div>
+      <div class="form-group">
+        <label>雲端檔案專屬連結（選填）</label>
+        <div style="display:flex; gap:6px; align-items:center;">
+          <input class="form-input" id="idxDocUrl" style="flex:1;" />
+          <button type="button" class="tool-btn" style="padding:9px 10px; font-size:0.76rem; white-space:nowrap;" onclick="pasteToDocUrlInput('idxDocUrl')">📋 貼上</button>
+        </div>
+      </div>
+      <div class="btn-row">
+        <button type="button" class="btn btn-cancel" onclick="closeModal('addDocIndexModal')">取消</button>
+        <button type="button" class="btn btn-submit" onclick="submitDocIndexOnly()">建立講義索引</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6. Upload Image Modal -->
+  <div class="modal-overlay" id="uploadImageModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div class="modal-title">📷 上傳看盤截圖</div>
+        <button type="button" class="modal-close" onclick="closeModal('uploadImageModal')">&times;</button>
+      </div>
+      <div class="form-group">
+        <label>選擇或貼上截圖圖片檔</label>
+        <div class="file-drop-zone" onclick="document.getElementById('imageFileInput').click()">
+          <p id="fileNamePreview">點擊此處選擇圖片檔案</p>
+        </div>
+        <input type="file" id="imageFileInput" accept="image/*" style="display:none;" onchange="handleImageFileSelected(this)" />
+      </div>
+      <div class="form-group">
+        <label>截圖命名</label>
+        <input class="form-input" id="imgUploadName" />
+      </div>
+      <div class="form-group">
+        <label>備註說明／觀察重點</label>
+        <textarea class="form-textarea" id="imgUploadNotes"></textarea>
+      </div>
+      <div class="btn-row">
+        <button type="button" class="btn btn-cancel" onclick="closeModal('uploadImageModal')">取消</button>
+        <button type="button" class="btn btn-submit" id="btnSubmitImg" onclick="submitNewImage()">上傳截圖至雲端</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 7. Lightbox Modal -->
+  <div class="lightbox-overlay" id="lightboxModal">
+    <div class="lightbox-content-wrap">
+      <div class="zoom-toolbar">
+        <button type="button" class="zoom-btn" onclick="zoomImage(0.3)">➕ 放大</button>
+        <button type="button" class="zoom-btn" onclick="zoomImage(-0.3)">➖ 縮小</button>
+        <span class="zoom-level-text" id="zoomLevelText">100%</span>
+        <button type="button" class="zoom-btn" onclick="resetZoom()">⟲ 重置</button>
+      </div>
+      <div class="lightbox-img-container" id="imgContainer">
+        <img class="lightbox-img" id="lightboxImg" src="" alt="Zoomed" />
+        <div class="zoom-hint">👆 放大後可隨意按住拖曳瀏覽各角落</div>
+      </div>
+      <div class="lightbox-info">
+        <div class="lightbox-title" id="lightboxTitle"></div>
+        <div class="lightbox-notes" id="lightboxNotes"></div>
+        <div style="margin-top: 10px; display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
+          <button type="button" class="btn btn-submit admin-only" style="max-width: 110px;" onclick="openEditImageModal()">✏️ 編輯</button>
+          <button type="button" class="tool-btn" id="btnOpenOriginalImg" style="padding:8px 12px; font-size:0.84rem; display:none;" onclick="openActiveImageOriginal()">🔗 雲端原圖 ↗</button>
+          <button type="button" class="btn btn-danger-lite admin-only" style="max-width: 100px;" onclick="deleteActiveImage()">刪除</button>
+          <button type="button" class="btn btn-cancel" style="max-width: 85px;" onclick="closeLightbox()">關閉</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 8. Edit Image Modal -->
+  <div class="modal-overlay" id="editImageModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div class="modal-title">✏️ 編輯截圖資訊</div>
+        <button type="button" class="modal-close" onclick="closeModal('editImageModal')">&times;</button>
+      </div>
+      <div class="form-group">
+        <label>截圖命名</label>
+        <input class="form-input" id="editImgName" />
+      </div>
+      <div class="form-group">
+        <label>日期</label>
+        <input type="date" class="form-input" id="editImgDate" />
+      </div>
+      <div class="form-group">
+        <label>備註說明</label>
+        <textarea class="form-textarea" id="editImgNotes"></textarea>
+      </div>
+      <div class="btn-row">
+        <button type="button" class="btn btn-cancel" onclick="closeModal('editImageModal')">取消</button>
+        <button type="button" class="btn btn-submit" onclick="saveEditedImage()">儲存修改</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 8B. Edit Cloud Doc Modal -->
+  <div class="modal-overlay" id="editDocModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div class="modal-title">✏️ 修改講義標題與內容</div>
+        <button type="button" class="modal-close" onclick="closeModal('editDocModal')">&times;</button>
+      </div>
+      <div class="form-group">
+        <label>講義標題</label>
+        <input class="form-input" id="editDocTitle" />
+      </div>
+      <div class="form-group">
+        <label>歸檔年份標籤</label>
+        <input class="form-input" id="editDocSubFolder" />
+      </div>
+      <div class="form-group">
+        <label>日期</label>
+        <input type="date" class="form-input" id="editDocDate" />
+      </div>
+      <div class="form-group">
+        <label>重點摘要／內容備註</label>
+        <textarea class="form-textarea" id="editDocNotes" style="min-height:95px;"></textarea>
+      </div>
+      <div class="form-group">
+        <label>雲端檔案連結（選填）</label>
+        <div style="display:flex; gap:6px; align-items:center;">
+          <input class="form-input" id="editDocUrl" style="flex:1;" />
+          <button type="button" class="tool-btn" style="padding:9px 10px; font-size:0.76rem; white-space:nowrap;" onclick="pasteToDocUrlInput('editDocUrl')">📋 貼上</button>
+        </div>
+      </div>
+      <div class="btn-row">
+        <button type="button" class="btn btn-cancel" onclick="closeModal('editDocModal')">取消</button>
+        <button type="button" class="btn btn-submit" onclick="saveEditedDoc()">儲存修改</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 9. Settings Modal -->
+  <div class="modal-overlay" id="settingsModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div class="modal-title">⚙️ 雲端同步設定 (GitHub Gist)</div>
+        <button type="button" class="modal-close" onclick="closeModal('settingsModal')">&times;</button>
+      </div>
+      <div class="sync-status-indicator">
+        <div class="dot" id="syncDot"></div>
+        <span id="syncStatusLabel">未連線至 GitHub Gist</span>
+      </div>
+      <div class="form-group">
+        <label>Gist ID</label>
+        <input class="form-input" id="cfgGistId" value="47aa28c364b12b3f95056bb618d2c5f1" />
+      </div>
+      <div class="form-group">
+        <label>GitHub Personal Access Token</label>
+        <input type="password" class="form-input" id="cfgToken" placeholder="ghp_..." />
+      </div>
+      <div class="form-group">
+        <label>期別備註</label>
+        <input class="form-input" id="cfgBadgeText" value="當期講義 · 日稿" />
+      </div>
+      <div class="form-group">
+        <label>Google 雲端「咖啡會」資料夾共用連結（選填）</label>
+        <input class="form-input" id="cfgDriveFolderUrl" />
+      </div>
+      <div class="form-group">
+        <label>Google Apps Script 網頁上傳接收網址</label>
+        <input class="form-input" id="cfgGasWebAppUrl" value="https://script.google.com/macros/s/AKfycbwQweFYS-EaAGsYOZMFI-4zNAN1zGpozGP1k2zWz5oFrEQ8Xb9hRNg3Jk_nYlh5lDqCQw/exec" />
+      </div>
+      <div class="btn-row" style="flex-wrap: wrap;">
+        <button type="button" class="btn btn-submit" onclick="saveSettings()">儲存並立即連線同步</button>
+        <button type="button" class="btn btn-cancel" onclick="exportBackup()">下載備份檔</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 10. Date Modal -->
+  <div class="modal-overlay" id="dateModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div class="modal-title">切換研究日期</div>
+        <button type="button" class="modal-close" onclick="closeModal('dateModal')">&times;</button>
+      </div>
+      <div class="form-group">
+        <label>選擇日期：</label>
+        <input type="date" class="form-input" id="pickerDateInput" />
+      </div>
+      <div class="btn-row">
+        <button type="button" class="btn btn-cancel" onclick="goToToday()">回到今日</button>
+        <button type="button" class="btn btn-submit" onclick="applyDateSelection()">切換</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reminder Add/Edit Modal -->
+  <div class="modal-overlay" id="reminderModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div class="modal-title" id="reminderModalTitle">🔔 新增提醒事項</div>
+        <button type="button" class="modal-close" onclick="closeModal('reminderModal')">&times;</button>
+      </div>
+      <div class="form-group">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; gap:8px;">
+          <label id="reminderDateInfoLabel" style="margin-bottom:0;">建立日期時間（預設今日）：</label>
+          <button type="button" class="tool-btn" style="padding:3px 10px; font-size:0.74rem; border-color:rgba(56,189,248,0.45); color:#38bdf8;" onclick="toggleReminderDatePicker()">📅 自訂/修改日期</button>
+        </div>
+        <input class="form-input" id="reminderDateTimeDisplay" readonly style="color:#94a3b8; background:#070c14; cursor:default;" />
+        <div id="reminderCustomDateWrap" style="display:none; align-items:center; gap:8px; margin-top:8px;">
+          <input type="date" class="form-input" id="reminderCustomDateInput" onchange="onReminderCustomDateChange()" style="flex:1;" />
+          <button type="button" class="tool-btn" style="padding:8px 10px; font-size:0.75rem; white-space:nowrap;" onclick="resetReminderDateToToday()">設為今日</button>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>提醒內容：</label>
+        <textarea class="form-textarea" id="reminderContentInput" style="min-height:110px;"></textarea>
+      </div>
+      <div class="btn-row">
+        <button type="button" class="btn btn-cancel" onclick="closeModal('reminderModal')">取消</button>
+        <button type="button" class="btn btn-submit" onclick="saveReminderItem()">儲存提醒</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Watchlist Modal -->
+  <div class="modal-overlay" id="addWatchlistModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div class="modal-title">⭐ 新增獨立自選標的</div>
+        <button type="button" class="modal-close" onclick="closeModal('addWatchlistModal')">&times;</button>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:10px; margin-top:10px;">
+        <div>
+          <label style="font-size:0.8rem; color:var(--text-sub); display:block; margin-bottom:4px;">股票 / 期貨代號（必填）</label>
+          <input class="search-input" id="wlNewCode" placeholder="例：2355、0000、TX、NVDA" />
+        </div>
+        <div>
+          <label style="font-size:0.8rem; color:var(--text-sub); display:block; margin-bottom:4px;">自訂名稱（可留空）</label>
+          <input class="search-input" id="wlNewName" />
+        </div>
+        <div>
+          <label style="font-size:0.8rem; color:var(--text-sub); display:block; margin-bottom:4px;">觀察備註（選填）</label>
+          <input class="search-input" id="wlNewNotes" />
+        </div>
+        <button type="button" class="btn btn-submit" style="margin-top:6px; width:100%; padding:10px;" onclick="submitWatchlist()">加入自選清單</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const GIST_FILENAME = 'wind_radar_db.json';
+    const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbwQweFYS-EaAGsYOZMFI-4zNAN1zGpozGP1k2zWz5oFrEQ8Xb9hRNg3Jk_nYlh5lDqCQw/exec';
+
+    function getTodayStr() {
+      const d = new Date();
+      return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    }
+
+    function formatDateTime(d = new Date()) {
+      return d.getFullYear() + '/' + String(d.getMonth() + 1).padStart(2, '0') + '/' + String(d.getDate()).padStart(2, '0') + ' ' + d.toLocaleTimeString('zh-TW', { hour12: true });
+    }
+
+    const DEFAULT_DATA = {
+      badgeText: "當期講義 · 日稿",
+      gasWebAppUrl: DEFAULT_GAS_URL,
+      driveFolderUrl: "",
+      broadcast: {
+        title: "最新戰情廣播",
+        content: "",
+        time: formatDateTime(),
+        visible: true
+      },
+      market: [],
+      stocks: [
+        {
+          id: "s_8234",
+          date: "2026-12-21",
+          startDate: "2026-12-21",
+          side: "多方",
+          code: "8234",
+          name: "新漢",
+          price: "82.00",
+          high: "82.90",
+          low: "76.70",
+          change: "+4.59",
+          resistance: "82.9",
+          support: "70.2",
+          notes: "觀察量能延續",
+          updatedAt: "2026/12/21 下午1:26:53"
+        }
+      ],
+      ai: [],
+      risks: [],
+      images: [],
+      reminders: [],
+      deletedIds: []
+    };
+
+    let db = JSON.parse(JSON.stringify(DEFAULT_DATA));
+    let currentDate = getTodayStr();
+    let activeStockId = null;
+    let activeImageId = null;
+    let currentBulletMode = "ai";
+    let pendingImageBase64 = "";
+    let autoUpdateTimer = null;
+    let isAutoUpdateEnabled = false;
+    let activeWatchlistId = null;
+    let editingMarketId = null;
+    let activeHistorySubTab = 'stocks';
+    let editingReminderId = null;
+    let reminderTimePart = '';
+    let editingBulletId = null;
+    let editingBulletIdx = null;
+    let selectedImageFile = null;
+    let selectedDocFile = null;
+    let editingDocId = null;
+    let selectedBroadcastSignalKey = '';
+    let editingSignalHistoryId = null;
+
+    function uid() {
+      return Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+    }
+
+    function showToast(text) {
+      const t = document.getElementById('toast');
+      if (!t) return;
+      t.textContent = text;
+      t.style.display = 'block';
+      setTimeout(() => { t.style.display = 'none'; }, 2200);
+    }
+
+    function openModal(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.add('open');
+    }
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.remove('open');
+    }
+
+    function esc(str) {
+      return String(str || '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+    }
+
+    function switchNav(tab) {
+      document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+      ['viewWatchlist', 'viewHistory', 'viewToday', 'viewRadar', 'viewImages', 'viewFiles'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.remove('active');
+      });
+
+      if (tab === 'watchlist') {
+        document.getElementById('navBtnWatchlist')?.classList.add('active');
+        document.getElementById('viewWatchlist')?.classList.add('active');
+        document.getElementById('fabMainBtn').style.display = 'none';
+        renderWatchlist();
+        stopAutoUpdateTimer();
+      } else if (tab === 'today') {
+        goToToday();
+        document.getElementById('navBtnToday')?.classList.add('active');
+        document.getElementById('viewToday')?.classList.add('active');
+        document.getElementById('fabMainBtn').style.display = 'flex';
+        if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+          navigator.serviceWorker.register('./sw.js').catch(() => {});
+        }
+        renderAll();
+        if (isAutoUpdateEnabled && !autoUpdateTimer) startAutoUpdateTimer();
+      } else if (tab === 'radar') {
+        document.getElementById('navBtnRadar')?.classList.add('active');
+        document.getElementById('viewRadar')?.classList.add('active');
+        document.getElementById('fabMainBtn').style.display = 'flex';
+        renderAll();
+        stopAutoUpdateTimer();
+      } else if (tab === 'history') {
+        document.getElementById('navBtnHistory')?.classList.add('active');
+        document.getElementById('viewHistory')?.classList.add('active');
+        document.getElementById('fabMainBtn').style.display = 'none';
+        switchHistorySubTab(activeHistorySubTab);
+        stopAutoUpdateTimer();
+      } else if (tab === 'images') {
+        document.getElementById('navBtnImages')?.classList.add('active');
+        document.getElementById('viewImages')?.classList.add('active');
+        document.getElementById('fabMainBtn').style.display = 'none';
+        renderImageList();
+        stopAutoUpdateTimer();
+      } else if (tab === 'files') {
+        document.getElementById('navBtnFiles')?.classList.add('active');
+        document.getElementById('viewFiles')?.classList.add('active');
+        document.getElementById('fabMainBtn').style.display = 'none';
+        renderFileList();
+        stopAutoUpdateTimer();
+      }
+    }
+
+    const SIGNAL_PRESETS = {
+      yellow: { key: 'yellow', bannerClass: 'sig-yellow', dotsHtml: '<span class="sig-dot yellow"></span>', label: '黃燈 (整理)', textColor: '#fde047' },
+      red: { key: 'red', bannerClass: 'sig-red', dotsHtml: '<span class="sig-dot red"></span>', label: '紅燈 (空方)', textColor: '#991B1B' },
+      green: { key: 'green', bannerClass: 'sig-green', dotsHtml: '<span class="sig-dot green"></span>', label: '綠燈 (多頭)', textColor: '#166534' },
+      yellow_to_green: { key: 'yellow_to_green', bannerClass: 'sig-green', dotsHtml: '<span class="sig-dot yellow"></span><span class="sig-arrow">➔</span><span class="sig-dot green"></span>', label: '黃轉綠 (整理完要變多)', textColor: '#166534' },
+      green_to_red: { key: 'green_to_red', bannerClass: 'sig-red', dotsHtml: '<span class="sig-dot green"></span><span class="sig-arrow">➔</span><span class="sig-dot red"></span>', label: '綠轉紅 (多方結束，要殺盤了)', textColor: '#991B1B' },
+      yellow_to_red: { key: 'yellow_to_red', bannerClass: 'sig-red', dotsHtml: '<span class="sig-dot yellow"></span><span class="sig-arrow">➔</span><span class="sig-dot red"></span>', label: '黃轉紅 (整理完要往下)', textColor: '#991B1B' }
+    };
+
+    function inferSignalKeyFromText(text) {
+      const t = String(text || '').trim();
+      if (!t) return '';
+      if (t.includes('黃轉綠')) return 'yellow_to_green';
+      if (t.includes('綠轉紅')) return 'green_to_red';
+      if (t.includes('黃轉紅')) return 'yellow_to_red';
+      if (t.startsWith('黃燈')) return 'yellow';
+      if (t.startsWith('紅燈')) return 'red';
+      if (t.startsWith('綠燈')) return 'green';
+      return '';
+    }
+
+    function extractDateFromItem(item) {
+      if (item && item.signalDate && /^\d{4}-\d{2}-\d{2}$/.test(String(item.signalDate).trim())) {
+        return String(item.signalDate).trim();
+      }
+      const rawTime = String((item && (item.time || item.updatedAt)) || '');
+      const m = rawTime.match(/(\d{4})[\/-](\d{1,2})[\/-](\d{1,2})/);
+      if (m) return m[1] + '-' + m[2].padStart(2, '0') + '-' + m[3].padStart(2, '0');
+      return getTodayStr();
+    }
+
+    function calcSignalElapsedDays(signalDateStr, refDateStr) {
+      const st = String(signalDateStr || '').trim().slice(0, 10);
+      const rf = String(refDateStr || getTodayStr()).trim().slice(0, 10);
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(st) || !/^\d{4}-\d{2}-\d{2}$/.test(rf)) return null;
+      const d1 = new Date(st + 'T00:00:00');
+      const d2 = new Date(rf + 'T00:00:00');
+      if (isNaN(d1.getTime()) || isNaN(d2.getTime())) return null;
+      return Math.max(Math.floor((d2.getTime() - d1.getTime()) / 86400000) + 1, 1);
+    }
+
+    function sortSignalHistoryList(arr) {
+      return [...(arr || [])].sort((a, b) => {
+        const da = extractDateFromItem(a);
+        const dbDate = extractDateFromItem(b);
+        if (dbDate !== da) return dbDate.localeCompare(da);
+        return getItemTimestampMs(b) - getItemTimestampMs(a);
+      });
+    }
+
+    function normalizeEndDate(val) {
+      const s = String(val || '').trim().slice(0, 10);
+      return /^\d{4}-\d{2}-\d{2}$/.test(s) ? s : '';
+    }
+
+    function formatSignalDateMeta(sigDate, endDate) {
+      const startStr = sigDate ? sigDate.replace(/-/g, '/') : '';
+      const endStr = endDate ? endDate.replace(/-/g, '/') : '';
+      if (startStr && endStr) return startStr + ' ～ 終止 ' + endStr;
+      if (startStr) return startStr;
+      if (endStr) return '終止 ' + endStr;
+      return '';
+    }
+
+    function recordSignalHistoryEntry(entry) {
+      db.signalHistory = db.signalHistory || [];
+      const content = String(entry.content || '').trim();
+      const sigKey = entry.signalKey || inferSignalKeyFromText(content);
+      const sigDate = extractDateFromItem(entry);
+      const endDate = normalizeEndDate(entry.endDate);
+      const timeStr = String(entry.time || (sigDate.replace(/-/g, '/') + ' ' + new Date().toLocaleTimeString('zh-TW', { hour12: true })));
+      if (!content && !sigKey) return;
+
+      const existingIdx = db.signalHistory.findIndex(x => x && x.id && entry.id && x.id === entry.id);
+      const itemObj = {
+        id: entry.id || ('sig_' + uid()),
+        signalKey: sigKey,
+        signalDate: sigDate,
+        endDate: endDate,
+        content: content || (SIGNAL_PRESETS[sigKey]?.label || ''),
+        time: timeStr,
+        updatedAtMs: entry.updatedAtMs || Date.now()
+      };
+      if (existingIdx !== -1) db.signalHistory[existingIdx] = itemObj;
+      else db.signalHistory.unshift(itemObj);
+      db.signalHistory = sortSignalHistoryList(db.signalHistory).slice(0, 200);
+    }
+
+    function openSignalHistoryModal() {
+      renderSignalHistoryList();
+      openModal('signalHistoryModal');
+    }
+
+    function openEditSignalHistoryModal(id) {
+      if (!hasWriteToken()) return;
+      const rec = (db.signalHistory || []).find(x => x && x.id === id);
+      if (!rec) return;
+      editingSignalHistoryId = id;
+      document.getElementById('editHistSigDate').value = extractDateFromItem(rec);
+      document.getElementById('editHistSigEndDate').value = normalizeEndDate(rec.endDate);
+      document.getElementById('editHistSigContent').value = rec.content || '';
+      openModal('editSignalHistoryModal');
+    }
+
+    function saveEditedSignalHistory() {
+      if (!hasWriteToken() || !editingSignalHistoryId) return;
+      const idx = (db.signalHistory || []).findIndex(x => x && x.id === editingSignalHistoryId);
+      if (idx === -1) return;
+      const newDate = document.getElementById('editHistSigDate').value || extractDateFromItem(db.signalHistory[idx]);
+      const newEndDate = normalizeEndDate(document.getElementById('editHistSigEndDate').value);
+      const newContent = document.getElementById('editHistSigContent').value.trim() || db.signalHistory[idx].content || '';
+      const newKey = inferSignalKeyFromText(newContent) || db.signalHistory[idx].signalKey || '';
+
+      db.signalHistory[idx] = Object.assign({}, db.signalHistory[idx], {
+        signalDate: newDate,
+        endDate: newEndDate,
+        signalKey: newKey,
+        content: newContent,
+        updatedAtMs: Date.now()
+      });
+      db.signalHistory = sortSignalHistoryList(db.signalHistory);
+      editingSignalHistoryId = null;
+      closeModal('editSignalHistoryModal');
+      renderAll();
+      renderSignalHistoryList();
+      pushToCloud();
+    }
+
+    function deleteSignalHistoryItem(id) {
+      if (!hasWriteToken() || !confirm('確定要移除這筆燈號紀錄嗎？')) return;
+      trackDeletedId(id);
+      db.signalHistory = (db.signalHistory || []).filter(item => item && item.id !== id);
+      renderAll();
+      renderSignalHistoryList();
+      pushToCloud();
+    }
+
+    function renderSignalHistoryList() {
+      const container = document.getElementById('signalHistoryListContainer');
+      if (!container) return;
+      db.signalHistory = sortSignalHistoryList(db.signalHistory || []);
+      if (db.signalHistory.length === 0) {
+        container.innerHTML = '<div style="text-align:center; color:var(--text-muted); padding:24px 12px; font-size:0.85rem;">尚無已增加的燈號紀錄</div>';
+        return;
+      }
+      const canEdit = hasWriteToken();
+      container.innerHTML = db.signalHistory.map(item => {
+        const sigKey = item.signalKey || inferSignalKeyFromText(item.content);
+        const preset = SIGNAL_PRESETS[sigKey];
+        const dots = preset ? preset.dotsHtml : '<span class="sig-dot yellow"></span>';
+        const color = preset ? preset.textColor : '#e2e8f0';
+        const metaText = formatSignalDateMeta(extractDateFromItem(item), normalizeEndDate(item.endDate));
+        const actionBtns = canEdit
+          ? `<button type="button" class="admin-only" style="background:rgba(56,189,248,0.14); color:#38bdf8; border:1px solid rgba(56,189,248,0.35); border-radius:6px; padding:2px 8px; font-size:0.72rem; font-weight:600; cursor:pointer;" onclick="openEditSignalHistoryModal('${item.id}')">修改</button>
+             <button type="button" class="btn-card-del admin-only" style="padding:2px 8px; font-size:0.72rem;" onclick="deleteSignalHistoryItem('${item.id}')">移除</button>`
+          : '';
+        return `
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; background:#0b1320; border:1px solid #1e2c40; border-radius:10px; padding:9px 12px; flex-wrap:wrap;">
+            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; flex:1; min-width:0;">
+              <span class="sig-dots">${dots}</span>
+              <span style="font-size:0.86rem; font-weight:800; color:${color};">${esc(item.content || preset?.label || '')}</span>
+            </div>
+            <div style="display:flex; align-items:center; gap:8px; flex-shrink:0; flex-wrap:wrap;">
+              <span style="font-size:0.74rem; color:#cbd5e1; white-space:nowrap;">${esc(metaText)}</span>
+              ${actionBtns}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function selectBroadcastSignal(key) {
+      const preset = SIGNAL_PRESETS[key];
+      if (!preset) return;
+      selectedBroadcastSignalKey = key;
+      document.querySelectorAll('#signalPresetGrid .signal-preset-btn').forEach(btn => {
+        btn.classList.toggle('selected', btn.getAttribute('data-sig') === key);
+      });
+      document.getElementById('editBcContent').value = preset.label;
+    }
+
+    function openBroadcastEdit() {
+      if (!hasWriteToken()) return;
+      db.broadcast = db.broadcast || { title: "", content: "", time: "", signalDate: getTodayStr(), visible: true };
+      const titleInput = document.getElementById('editBcTitle');
+      if (titleInput && titleInput.parentElement) titleInput.parentElement.style.display = 'none';
+      document.getElementById('editBcSignalDate').value = extractDateFromItem(db.broadcast) || currentDate || getTodayStr();
+      document.getElementById('editBcEndDate').value = normalizeEndDate(db.broadcast.endDate);
+      document.getElementById('editBcContent').value = db.broadcast.content || "";
+      selectedBroadcastSignalKey = db.broadcast.signalKey || inferSignalKeyFromText(db.broadcast.content) || '';
+      document.querySelectorAll('#signalPresetGrid .signal-preset-btn').forEach(btn => {
+        btn.classList.toggle('selected', btn.getAttribute('data-sig') === selectedBroadcastSignalKey);
+      });
+      openModal('broadcastModal');
+    }
+
+    function submitBroadcast() {
+      if (!hasWriteToken()) return;
+      const content = document.getElementById('editBcContent').value.trim();
+      const chosenDate = document.getElementById('editBcSignalDate').value || (currentDate || getTodayStr());
+      const chosenEndDate = normalizeEndDate(document.getElementById('editBcEndDate').value);
+      const matchedPreset = SIGNAL_PRESETS[selectedBroadcastSignalKey];
+      const finalSigKey = (matchedPreset && content.includes(matchedPreset.label.split(' ')[0]))
+        ? selectedBroadcastSignalKey
+        : inferSignalKeyFromText(content);
+      const nowStr = formatDateTime();
+      const nowMs = Date.now();
+      const entryId = 'sig_' + uid();
+      db.broadcast = {
+        title: "",
+        signalKey: finalSigKey,
+        signalDate: chosenDate,
+        endDate: chosenEndDate,
+        content: content,
+        time: nowStr,
+        updatedAtMs: nowMs,
+        visible: true
+      };
+      recordSignalHistoryEntry({
+        id: entryId,
+        signalKey: finalSigKey,
+        signalDate: chosenDate,
+        endDate: chosenEndDate,
+        content: content,
+        time: nowStr,
+        updatedAtMs: nowMs
+      });
+      closeModal('broadcastModal');
+      renderAll();
+      pushToCloud();
+    }
+
+    function submitStock() {
+      if (!hasWriteToken()) return;
+      const getVal = (id) => (document.getElementById(id)?.value || '').trim();
+      const code = getVal('newStockCode');
+      const name = getVal('newStockName');
+      if (!code && !name) {
+        alert("請輸入股票代號或名稱");
+        return;
+      }
+      const side = getVal('newStockSide') || '多方';
+      const marketType = document.getElementById('newStockMarketType')?.value || 'auto';
+      const price = getVal('newStockPrice');
+      const change = getVal('newStockChange');
+      const resistance = getVal('newStockResistance');
+      const support = getVal('newStockSupport');
+      const notes = getVal('newStockNotes');
+      const startDate = getVal('newStockDate') || currentDate;
+      const upperCode = code.toUpperCase();
+      let resolvedMarketType = marketType;
+      let resolvedName = name;
+      if (upperCode === 'TF' || upperCode === 'CDF' || upperCode.includes('金融') || code.includes('金融')) {
+        if (resolvedMarketType === 'auto') resolvedMarketType = 'TW_FUT';
+        if (!resolvedName) resolvedName = '金融期';
+      }
+      const nowMs = Date.now();
+      db.stocks = db.stocks || [];
+      db.stocks.push({
+        id: uid(),
+        date: startDate,
+        startDate,
+        side,
+        marketType: resolvedMarketType,
+        code,
+        name: resolvedName,
+        price,
+        high: price,
+        low: price,
+        change,
+        resistance,
+        support,
+        target: '',
+        notes,
+        updatedAt: formatDateTime(),
+        updatedAtMs: nowMs
+      });
+      ['newStockCode', 'newStockName', 'newStockPrice', 'newStockChange', 'newStockResistance', 'newStockSupport', 'newStockNotes'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = '';
+      });
+      closeModal('addStockModal');
+      renderAll();
+      pushToCloud();
+      showToast("標的已加入清單！");
+    }
+
+    function viewStock(id) {
+      const s = (db.stocks || []).find(item => item.id === id);
+      if (!s) return;
+      activeStockId = id;
+      activeWatchlistId = null;
+
+      const sideTag = document.getElementById('viewSideTag');
+      sideTag.textContent = s.side || '多方';
+      sideTag.className = 'pill-side-tag ' + (s.side === '多方' ? 'bull' : 'bear');
+      document.getElementById('viewStockCodeName').textContent = s.name ? `${s.code} ${s.name}` : s.code;
+      const stDate = s.startDate || s.date || currentDate;
+      document.getElementById('viewStartDateBadge').textContent = `起追日：${stDate}`;
+
+      const priceLine = document.getElementById('viewStockPriceLine');
+      if (s.price) {
+        document.getElementById('viewStockPrice').textContent = s.price;
+        const chgVal = parseFloat(s.change || 0);
+        const changeEl = document.getElementById('viewStockChange');
+        changeEl.textContent = (chgVal >= 0 ? '+' : '') + chgVal.toFixed(2) + '%';
+        changeEl.className = chgVal >= 0 ? 'psc-change up' : 'psc-change down';
+        priceLine.style.display = 'flex';
+      } else {
+        priceLine.style.display = 'none';
+      }
+
+      const levelsContainer = document.getElementById('viewStockLevels');
+      let levelsHtml = '';
+      if (s.support) levelsHtml += `<span>支撐：${esc(s.support)}</span>`;
+      if (s.resistance) levelsHtml += `<span>目標/壓：${esc(s.resistance)}</span>`;
+      levelsContainer.innerHTML = levelsHtml;
+      levelsContainer.style.display = levelsHtml ? 'flex' : 'none';
+      document.getElementById('viewStockBarWrap').style.display = 'none';
+
+      const notesEl = document.getElementById('viewStockNotes');
+      notesEl.textContent = s.notes || "無特殊備註";
+      notesEl.style.display = s.notes ? 'block' : 'none';
+      document.getElementById('viewStockUpdated').textContent = `最後更新：${s.updatedAt || formatDateTime()}`;
+
+      document.getElementById('editStockSide').value = s.side || '多方';
+      if (document.getElementById('editStockMarketType')) document.getElementById('editStockMarketType').value = s.marketType || 'auto';
+      document.getElementById('editStockCode').value = s.code || '';
+      document.getElementById('editStockName').value = s.name || '';
+      document.getElementById('editStockPrice').value = s.price || '';
+      document.getElementById('editStockChange').value = s.change || '';
+      if (document.getElementById('editStockExtPrice')) document.getElementById('editStockExtPrice').value = s.extPrice || '';
+      if (document.getElementById('editStockExtSession')) document.getElementById('editStockExtSession').value = s.extSession || '';
+      document.getElementById('editStockResistance').value = s.resistance || '';
+      document.getElementById('editStockSupport').value = s.support || '';
+      document.getElementById('editStockTarget').value = s.target || '';
+      document.getElementById('editStockStartDate').value = stDate;
+      document.getElementById('editStockNotes').value = s.notes || '';
+
+      openModal('stockDetailModal');
+    }
+
+    function viewWatchlistStock(id) {
+      const s = (db.watchlist || []).find(item => item.id === id);
+      if (!s) return;
+      activeStockId = id;
+      activeWatchlistId = id;
+
+      const sideTag = document.getElementById('viewSideTag');
+      sideTag.textContent = s.side || '自選';
+      sideTag.className = 'pill-side-tag bull';
+      document.getElementById('viewStockCodeName').textContent = s.name ? `${s.code} ${s.name}` : s.code;
+      document.getElementById('viewStartDateBadge').textContent = `⭐ 獨立自選`;
+      document.getElementById('viewStockPriceLine').style.display = 'none';
+      document.getElementById('viewStockLevels').style.display = 'none';
+      document.getElementById('viewStockBarWrap').style.display = 'none';
+      document.getElementById('viewStockNotes').textContent = s.notes || "無特殊備註";
+      document.getElementById('viewStockUpdated').textContent = `最後更新：${s.updatedAt || formatDateTime()}`;
+
+      document.getElementById('editStockSide').value = s.side || '多方';
+      document.getElementById('editStockCode').value = s.code || '';
+      document.getElementById('editStockName').value = s.name || '';
+      document.getElementById('editStockPrice').value = s.price || '';
+      document.getElementById('editStockChange').value = s.change || '';
+      if (document.getElementById('editStockExtPrice')) document.getElementById('editStockExtPrice').value = s.extPrice || '';
+      if (document.getElementById('editStockExtSession')) document.getElementById('editStockExtSession').value = s.extSession || '';
+      document.getElementById('editStockResistance').value = s.resistance || '';
+      document.getElementById('editStockSupport').value = s.support || '';
+      document.getElementById('editStockTarget').value = s.target || '';
+      document.getElementById('editStockStartDate').value = s.date || getTodayStr();
+      document.getElementById('editStockNotes').value = s.notes || '';
+
+      openModal('stockDetailModal');
+    }
+
+    function saveEditedStock() {
+      if (!hasWriteToken() || !activeStockId) return;
+      const s = (db.stocks || []).find(item => item.id === activeStockId) || (db.watchlist || []).find(item => item.id === activeStockId);
+      if (!s) return;
+      const newCode = document.getElementById('editStockCode').value.trim();
+      const newName = document.getElementById('editStockName').value.trim();
+      if (!newCode && !newName) {
+        alert("請輸入股票代號或名稱");
+        return;
+      }
+      const upperEditCode = newCode.toUpperCase();
+      let resolvedEditMType = document.getElementById('editStockMarketType')?.value || 'auto';
+      let resolvedEditName = newName;
+      if (upperEditCode === 'TF' || upperEditCode === 'CDF' || upperEditCode.includes('金融') || newCode.includes('金融')) {
+        if (resolvedEditMType === 'auto') resolvedEditMType = 'TW_FUT';
+        if (!resolvedEditName) resolvedEditName = '金融期';
+      }
+      const newPrice = document.getElementById('editStockPrice').value.trim();
+      s.side = document.getElementById('editStockSide').value;
+      s.marketType = resolvedEditMType;
+      s.code = newCode;
+      s.name = resolvedEditName;
+      s.price = newPrice;
+      s.change = document.getElementById('editStockChange').value.trim();
+      delete s.changeDiff;
+
+      const customExtP = document.getElementById('editStockExtPrice')?.value.trim() || '';
+      const customExtS = document.getElementById('editStockExtSession')?.value || '';
+      if (customExtP) {
+        s.extPrice = customExtP;
+        s.extSession = customExtS || '隔夜';
+        const curNum = parseFloat(newPrice || 0);
+        const extNum = parseFloat(customExtP);
+        if (curNum > 0 && extNum > 0) {
+          const extDiff = extNum - curNum;
+          const extPct = (extDiff / curNum) * 100;
+          s.extChangeDiff = (extDiff >= 0 ? '+' : '') + extDiff.toFixed(2);
+          s.extChange = (extPct >= 0 ? '+' : '') + extPct.toFixed(2);
+        }
+      } else {
+        delete s.extSession;
+        delete s.extPrice;
+        delete s.extChangeDiff;
+        delete s.extChange;
+      }
+
+      s.resistance = document.getElementById('editStockResistance').value.trim();
+      s.support = document.getElementById('editStockSupport').value.trim();
+      s.target = document.getElementById('editStockTarget').value.trim();
+      const newDate = document.getElementById('editStockStartDate').value.trim() || s.startDate || currentDate;
+      s.date = newDate;
+      s.startDate = newDate;
+      s.notes = document.getElementById('editStockNotes').value.trim();
+      s.updatedAt = formatDateTime() + ' (已更新)';
+      s.updatedAtMs = Date.now();
+
+      closeModal('stockDetailModal');
+      renderAll();
+      pushToCloud();
+      showToast("標的內容已更新！");
+    }
+
+    function removeActiveStock() {
+      if (!hasWriteToken() || !activeStockId || !confirm('確定要刪除這檔標的嗎？')) return;
+      trackDeletedId(activeStockId);
+      db.stocks = (db.stocks || []).filter(item => item.id !== activeStockId);
+      db.watchlist = (db.watchlist || []).filter(item => item.id !== activeStockId);
+      activeWatchlistId = null;
+      closeModal('stockDetailModal');
+      renderAll();
+      renderWatchlist();
+      pushToCloud();
+      showToast("標的已刪除");
+    }
+
+    function isBogusMarketPlaceholder(m) {
+      if (!m) return true;
+      const clean = String(m.direction || '').replace(/\n/g, '').replace(/[\s；;]/g, '');
+      return clean === '';
+    }
+
+    function ensureMarketIds() {
+      db.market = (db.market || []).filter(m => !isBogusMarketPlaceholder(m));
+      db.market.forEach(m => { if (!m.id) m.id = 'mkt_' + uid(); });
+    }
+
+    function openMarketEdit() {
+      if (!hasWriteToken()) return;
+      ensureMarketIds();
+      editingMarketId = null;
+      const sorted = [...db.market].sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+      const curMatch = sorted.find(m => String(m.date || '') <= currentDate) || sorted[0] || { direction: '' };
+      document.getElementById('editMarketDate').value = currentDate || getTodayStr();
+      document.getElementById('editMarketText').value = curMatch.direction ? String(curMatch.direction).replace(/\n/g, '
+') : '';
+      openModal('marketModal');
+    }
+
+    function submitMarket() {
+      const txt = document.getElementById('editMarketText').value.trim();
+      const targetDate = document.getElementById('editMarketDate').value || (currentDate || getTodayStr());
+      ensureMarketIds();
+      if (!txt) {
+        if (editingMarketId) {
+          trackDeletedId(editingMarketId);
+          db.market = db.market.filter(m => m.id !== editingMarketId);
+          editingMarketId = null;
+        } else {
+          const sameDayRec = db.market.find(m => m.date === targetDate);
+          if (sameDayRec) {
+            trackDeletedId(sameDayRec.id);
+            db.market = db.market.filter(m => m.id !== sameDayRec.id);
+          }
+        }
+        closeModal('marketModal');
+        renderAll();
+        if (activeHistorySubTab === 'market') renderMarketHistoryList();
+        pushToCloud();
+        return;
+      }
+      if (editingMarketId) {
+        const targetRec = db.market.find(m => m.id === editingMarketId);
+        if (targetRec) {
+          targetRec.date = targetDate;
+          targetRec.direction = txt;
+          targetRec.updatedAt = formatDateTime();
+        }
+        editingMarketId = null;
+      } else {
+        const sameDayRec = db.market.find(m => m.date === targetDate);
+        if (sameDayRec) {
+          sameDayRec.direction = txt;
+          sameDayRec.updatedAt = formatDateTime();
+        } else {
+          db.market.unshift({ id: 'mkt_' + uid(), date: targetDate, direction: txt, updatedAt: formatDateTime() });
+        }
+      }
+      closeModal('marketModal');
+      renderAll();
+      if (activeHistorySubTab === 'market') renderMarketHistoryList();
+      pushToCloud();
+    }
+
+    function switchHistorySubTab(sub) {
+      activeHistorySubTab = sub;
+      ['tabHistStocks', 'tabHistMarket', 'tabHistReminders'].forEach(id => document.getElementById(id)?.classList.remove('active-auto'));
+      ['subViewHistStocks', 'subViewHistMarket', 'subViewHistReminders'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.style.display = 'none';
+      });
+      if (sub === 'market') {
+        document.getElementById('tabHistMarket')?.classList.add('active-auto');
+        document.getElementById('subViewHistMarket').style.display = 'block';
+        renderMarketHistoryList();
+      } else if (sub === 'reminders') {
+        document.getElementById('tabHistReminders')?.classList.add('active-auto');
+        document.getElementById('subViewHistReminders').style.display = 'block';
+        renderRemindersList();
+      } else {
+        document.getElementById('tabHistStocks')?.classList.add('active-auto');
+        document.getElementById('subViewHistStocks').style.display = 'block';
+        renderHistory();
+      }
+    }
+
+    function renderHistory() {
+      const container = document.getElementById('historyCardsContainer');
+      const countLabel = document.getElementById('historyCountLabel');
+      if (!container) return;
+      db.history = db.history || [];
+      const kw = (document.getElementById('historySearchInput')?.value || '').trim().toUpperCase();
+      const filtered = db.history.filter(item => !kw || [item.code, item.name, item.notes, item.side, item.startDate, item.stopDate].join(' ').toUpperCase().includes(kw));
+      if (countLabel) countLabel.textContent = '共 ' + filtered.length + ' 筆紀錄';
+      if (filtered.length === 0) {
+        container.innerHTML = '<div style="text-align:center; color:var(--text-muted); padding:36px 16px;">目前尚無停止追蹤的歷程紀錄</div>';
+        return;
+      }
+      container.innerHTML = filtered.map(h => {
+        const displayName = h.name ? (h.code + ' ' + h.name) : h.code;
+        return `<div class="pro-stock-card" style="cursor:default; border-color:#26354d;"><div class="psc-title">${esc(displayName)}</div><div style="font-size:0.75rem; color:#94a3b8; margin-top:4px;">起追：${esc(h.startDate || '--')} · 停追：${esc(h.stopDate || '--')}</div>${h.notes ? `<div class="psc-dist-info">${esc(h.notes)}</div>` : ''}</div>`;
+      }).join('');
+    }
+
+    function renderMarketHistoryList() {
+      const container = document.getElementById('marketHistoryContainer');
+      if (!container) return;
+      ensureMarketIds();
+      const sorted = [...db.market].sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+      container.innerHTML = sorted.map(m => `<div class="pro-stock-card" style="cursor:default;"><div style="font-size:0.85rem; font-weight:700; color:#38bdf8; margin-bottom:6px;">📅 ${esc(m.date || '')}</div><div style="font-size:0.88rem; white-space:pre-wrap;">${esc(m.direction || '')}</div></div>`).join('');
+    }
+
+    function openReminderModal(id = null) {
+      if (!hasWriteToken()) return;
+      editingReminderId = id;
+      const todayIso = getTodayStr();
+      reminderTimePart = new Date().toLocaleTimeString('zh-TW', { hour12: true });
+      document.getElementById('reminderCustomDateInput').value = todayIso;
+      document.getElementById('reminderDateTimeDisplay').value = todayIso.replace(/-/g, '/') + ' ' + reminderTimePart;
+      document.getElementById('reminderContentInput').value = '';
+      openModal('reminderModal');
+    }
+
+    function toggleReminderDatePicker() {
+      const wrap = document.getElementById('reminderCustomDateWrap');
+      if (wrap) wrap.style.display = (wrap.style.display === 'none' || !wrap.style.display) ? 'flex' : 'none';
+    }
+
+    function onReminderCustomDateChange() {
+      const d = document.getElementById('reminderCustomDateInput')?.value;
+      if (d) document.getElementById('reminderDateTimeDisplay').value = d.replace(/-/g, '/') + ' ' + reminderTimePart;
+    }
+
+    function resetReminderDateToToday() {
+      const todayIso = getTodayStr();
+      document.getElementById('reminderCustomDateInput').value = todayIso;
+      document.getElementById('reminderDateTimeDisplay').value = todayIso.replace(/-/g, '/') + ' ' + reminderTimePart;
+    }
+
+    function saveReminderItem() {
+      const content = (document.getElementById('reminderContentInput')?.value || '').trim();
+      if (!content) return;
+      db.reminders = db.reminders || [];
+      const chosenDate = document.getElementById('reminderCustomDateInput')?.value || getTodayStr();
+      db.reminders.unshift({
+        id: 'rem_' + uid(),
+        date: chosenDate,
+        createdAt: chosenDate.replace(/-/g, '/') + ' ' + reminderTimePart,
+        content
+      });
+      closeModal('reminderModal');
+      renderRemindersList();
+      pushToCloud();
+    }
+
+    function renderRemindersList() {
+      const container = document.getElementById('remindersCardsContainer');
+      if (!container) return;
+      db.reminders = db.reminders || [];
+      container.innerHTML = db.reminders.length === 0
+        ? '<div style="text-align:center; color:var(--text-muted); padding:28px;">尚無提醒事項</div>'
+        : db.reminders.map(r => `<div class="pro-stock-card" style="cursor:default;"><div style="font-size:0.78rem; color:#fbbf24; margin-bottom:6px;">🔔 ${esc(r.createdAt || r.date || '')}</div><div style="white-space:pre-wrap;">${esc(r.content || '')}</div></div>`).join('');
+    }
+
+    function getItemText(item) {
+      if (!item) return '';
+      if (typeof item === 'string') return item;
+      return item.content || item.title || item.text || item.notes || '';
+    }
+
+    function openAiModal() {
+      if (!hasWriteToken()) return;
+      currentBulletMode = "ai";
+      document.getElementById('bulletModalTitle').textContent = "管理 AI 短線分析";
+      renderBulletModalItems();
+      openModal('bulletListModal');
+    }
+
+    function openRiskModal() {
+      if (!hasWriteToken()) return;
+      currentBulletMode = "risks";
+      document.getElementById('bulletModalTitle').textContent = "管理風險提示";
+      renderBulletModalItems();
+      openModal('bulletListModal');
+    }
+
+    function renderBulletModalItems() {
+      const container = document.getElementById('bulletItemsContainer');
+      const list = db[currentBulletMode] || [];
+      container.innerHTML = list.length === 0
+        ? '<div style="color:var(--text-muted); font-size:0.85rem;">目前無條目</div>'
+        : list.map((item, idx) => `<div style="display:flex; justify-content:space-between; gap:8px; background:#0a121e; padding:8px 12px; border-radius:6px; font-size:0.85rem;"><span>${esc(getItemText(item))}</span><button type="button" style="background:none; border:none; color:var(--danger); cursor:pointer;" onclick="deleteBulletItemByIdx(${idx})">&times;</button></div>`).join('');
+    }
+
+    function addBulletItem() {
+      const input = document.getElementById('newBulletText');
+      const val = input.value.trim();
+      if (!val) return;
+      db[currentBulletMode] = db[currentBulletMode] || [];
+      db[currentBulletMode].push({ id: uid(), date: currentDate || getTodayStr(), content: val, updatedAtMs: Date.now() });
+      input.value = '';
+      renderBulletModalItems();
+      renderAll();
+      pushToCloud();
+    }
+
+    function deleteBulletItemByIdx(idx) {
+      const target = (db[currentBulletMode] || [])[idx];
+      if (target && target.id) trackDeletedId(target.id);
+      (db[currentBulletMode] || []).splice(idx, 1);
+      renderBulletModalItems();
+      renderAll();
+      pushToCloud();
+    }
+
+    function getGasUrl() {
+      return (document.getElementById('cfgGasWebAppUrl')?.value || '').trim() || (db.gasWebAppUrl || '').trim() || (localStorage.getItem('wr_gas_webapp_url') || '').trim() || DEFAULT_GAS_URL;
+    }
+    function getDriveFolderUrl() {
+      return (document.getElementById('cfgDriveFolderUrl')?.value || '').trim() || (db.driveFolderUrl || '').trim() || (localStorage.getItem('wr_drive_folder_url') || '').trim() || '';
+    }
+    function openClubDriveFolder() {
+      const url = getDriveFolderUrl();
+      if (!url) { openModal('settingsModal'); return; }
+      window.open(url, '_blank');
+    }
+
+    function renderImageList() {
+      const container = document.getElementById('imgGridContainer');
+      if (!container) return;
+      const imgs = (db.images || []).filter(i => i && i.itemType !== 'cloud_doc');
+      container.innerHTML = imgs.length === 0 ? '<div style="text-align:center; color:var(--text-muted); padding:28px;">目前無看盤截圖記錄</div>' : imgs.map(img => `<div class="img-card"><div class="img-card-body"><div class="img-card-title"><span>${esc(img.title)}</span><span class="img-card-date">${esc(img.date || '')}</span></div>${img.notes ? `<div class="img-card-notes">${esc(img.notes)}</div>` : ''}</div></div>`).join('');
+    }
+
+    function renderFileList() {
+      const container = document.getElementById('fileGridContainer');
+      if (!container) return;
+      const docs = (db.images || []).filter(i => i && i.itemType === 'cloud_doc');
+      container.innerHTML = docs.length === 0 ? '<div style="text-align:center; color:var(--text-muted); padding:28px;">目前無雲端講義紀錄</div>' : docs.map(d => `<div class="img-card"><div class="img-card-body"><div class="img-card-title"><span>${esc(d.title)}</span><span class="img-card-date">${esc(d.date || '')}</span></div>${d.notes ? `<div class="img-card-notes">${esc(d.notes)}</div>` : ''}</div></div>`).join('');
+    }
+
+    function openDateModal() {
+      document.getElementById('pickerDateInput').value = currentDate;
+      openModal('dateModal');
+    }
+    function applyDateSelection() {
+      const picked = document.getElementById('pickerDateInput').value;
+      if (picked) { currentDate = picked; renderAll(); }
+      closeModal('dateModal');
+    }
+    function goToToday() {
+      currentDate = getTodayStr();
+      document.getElementById('pickerDateInput').value = currentDate;
+      renderAll();
+    }
+
+    async function fetchTwseQuotes(isManual = false) {
+      if (isManual) renderAll();
+    }
+    function toggleAutoUpdate() {
+      isAutoUpdateEnabled = !isAutoUpdateEnabled;
+      const btn = document.getElementById('btnToggleAutoUpdate');
+      const txt = document.getElementById('autoUpdateText');
+      if (isAutoUpdateEnabled) {
+        btn?.classList.add('active-auto');
+        if (txt) txt.textContent = "自動更新：開啟 (15s)";
+        autoUpdateTimer = setInterval(() => fetchTwseQuotes(false), 15000);
+      } else {
+        btn?.classList.remove('active-auto');
+        if (txt) txt.textContent = "自動更新：關閉";
+        stopAutoUpdateTimer();
+      }
+    }
+    function stopAutoUpdateTimer() {
+      if (autoUpdateTimer) { clearInterval(autoUpdateTimer); autoUpdateTimer = null; }
+    }
+
+    function renderAll() {
+      try {
+        db.market = (db.market || []).filter(m => !isBogusMarketPlaceholder(m));
+        db.stocks = db.stocks || [];
+        db.ai = db.ai || [];
+        db.risks = db.risks || [];
+
+        if (db.broadcast) {
+          const banner = document.getElementById('broadcastBanner');
+          db.signalHistory = sortSignalHistoryList(db.signalHistory || []);
+          const activeSigItem = db.signalHistory[0] || db.broadcast;
+          const sigKey = activeSigItem.signalKey || db.broadcast.signalKey || inferSignalKeyFromText(activeSigItem.content || db.broadcast.content);
+          const preset = SIGNAL_PRESETS[sigKey];
+          if (banner) {
+            banner.classList.remove('hidden', 'sig-yellow', 'sig-red', 'sig-green');
+            if (preset && preset.bannerClass) banner.classList.add(preset.bannerClass);
+          }
+          const bcContent = document.getElementById('bcContentDisplay');
+          if (bcContent) {
+            const rawContent = String((activeSigItem.content !== undefined ? activeSigItem.content : db.broadcast.content) || '').trim();
+            const sigDate = extractDateFromItem(activeSigItem);
+            const endDate = normalizeEndDate(activeSigItem.endDate);
+            const elapsedDays = calcSignalElapsedDays(sigDate, endDate || currentDate || getTodayStr());
+            const leftHtml = preset
+              ? `<span style="display:inline-flex;align-items:center;gap:6px;font-weight:800;color:${preset.textColor};"><span class="sig-dots">${preset.dotsHtml}</span><span>${esc(rawContent || preset.label)}</span></span>`
+              : `<span style="font-weight:700;color:#e2e8f0;">${esc(rawContent)}</span>`;
+            const metaParts = [];
+            if (sigDate) metaParts.push(sigDate.replace(/-/g, '/'));
+            if (endDate) metaParts.push('終止 ' + endDate.replace(/-/g, '/'));
+            if (elapsedDays !== null) metaParts.push('已變 ' + elapsedDays + ' 天');
+            const rightHtml = metaParts.length > 0 ? `<span style="font-size:0.74rem;color:#cbd5e1;white-space:nowrap;">${esc(metaParts.join(' · '))}</span>` : '';
+            bcContent.innerHTML = `<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex:1;min-width:0;flex-wrap:wrap;">${leftHtml}${rightHtml}</div>`;
+          }
+        }
+
+        const dObj = new Date(currentDate + 'T00:00:00');
+        const weekDay = '週' + '日一二三四五六'.charAt(dObj.getDay());
+        const displayBadge = (currentDate === getTodayStr() ? '今日 ' : '') + currentDate.replace(/-/g, '/') + ' ' + weekDay;
+        if (document.getElementById('todayBadgeDateText')) document.getElementById('todayBadgeDateText').textContent = displayBadge;
+        if (document.getElementById('badgeDateText')) document.getElementById('badgeDateText').textContent = displayBadge;
+
+        const validMarkets = [...db.market].sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+        const matchedMarket = validMarkets.find(item => String(item.date || '') <= currentDate) || validMarkets[0] || { date: '', direction: '' };
+        const marketDisp = document.getElementById('marketDisplay');
+        if (marketDisp) {
+          marketDisp.innerHTML = matchedMarket.direction
+            ? `<div>${esc(String(matchedMarket.direction).replace(/\n/g, '
+'))}</div>`
+            : '暫無市場方向分析，點擊此處編輯...';
+        }
+
+        const visibleStocks = db.stocks.filter(item => (item.startDate || item.date || '0000-00-00') <= currentDate);
+        const bull = visibleStocks.filter(item => item.side === '多方');
+        const bear = visibleStocks.filter(item => item.side === '空方');
+        const renderPill = (s) => `<div class="stock-pill ${s.side === '多方' ? 'bull-pill' : 'bear-pill'}" onclick="event.stopPropagation(); viewStock('${s.id}')"><span>${esc(s.name ? `${s.code} ${s.name}` : s.code)}</span></div>`;
+        if (document.getElementById('bullStockTags')) document.getElementById('bullStockTags').innerHTML = bull.map(renderPill).join('');
+        if (document.getElementById('bearStockTags')) document.getElementById('bearStockTags').innerHTML = bear.map(renderPill).join('');
+
+        // 今日追蹤標的區間軸：
+        // 1. 中間線條只帶出「今日最低 ~ 今日最高」之間
+        // 2. 現價位置做記號
+        // 3. 多方用紅色、空方用綠色
+        const renderProStockCard = (s) => {
+          const displayName = s.name ? (s.code + ' ' + s.name) : s.code;
+          const isBear = s.side === '空方';
+          const dirColor = isBear ? '#22c55e' : '#ef4444';
+          const dirGlow = isBear ? 'rgba(34, 197, 94, 0.65)' : 'rgba(239, 68, 68, 0.65)';
+
+          const cur = parseFloat(s.price || 0);
+          const chgVal = parseFloat(s.change || 0);
+          const curHigh = parseFloat(s.high || 0);
+          const curLow = parseFloat(s.low || 0);
+          const sup = parseFloat(s.support || 0);
+          const res = parseFloat(s.resistance || 0);
+          const tgt = parseFloat(s.target || 0);
+
+          const axisVals = [sup, res, tgt, curHigh, curLow, cur].filter(v => v > 0);
+          const axisMin = axisVals.length > 0 ? Math.min.apply(null, axisVals) : 0;
+          const axisMax = axisVals.length > 0 ? Math.max.apply(null, axisVals) : 0;
+
+          const hasDayRange = curHigh > 0 && curLow > 0 && cur > 0 && axisMax > axisMin;
+          const lowNum = Math.min(curLow, curHigh);
+          const highNum = Math.max(curLow, curHigh);
+
+          const toAxisPct = (val) => {
+            const ratio = Math.min(Math.max((val - axisMin) / (axisMax - axisMin), 0), 1);
+            return ratio * 100;
+          };
+
+          const lowPct = hasDayRange ? toAxisPct(lowNum) : 0;
+          const highPct = hasDayRange ? toAxisPct(highNum) : 0;
+          const rangeWidthPct = hasDayRange ? Math.max(highPct - lowPct, 0) : 0;
+          const curPct = hasDayRange ? toAxisPct(cur) : 50;
+
+          const chgClass = chgVal >= 0 ? 'psc-change up' : 'psc-change down';
+          const chgStr = s.price ? ((chgVal >= 0 ? '▲ +' : '▼ ') + chgVal.toFixed(2) + '%') : '';
+
+          let html = `<div class="pro-stock-card" onclick="event.stopPropagation(); viewStock('${s.id}')">`;
+          html += `<div class="psc-top"><div class="psc-left"><div class="psc-title">${esc(displayName)}</div><span style="font-size:0.78rem; color:${dirColor}; font-weight:700;">${isBear ? '空方' : '多方'}</span></div>`;
+          if (s.price) {
+            html += `<div class="psc-price-box"><div class="psc-price">${esc(s.price)}</div><div class="${chgClass}">${chgStr}</div></div>`;
+          }
+          html += `</div>`;
+          html += `<div style="font-size:0.76rem; color:var(--text-muted); margin-bottom:6px;">資料更新：${esc(s.updatedAt || '尚未更新')} · 高 ${s.high || '--'} / 低 ${s.low || '--'}</div>`;
+
+          if (hasDayRange) {
+            html += `<div class="psc-range-labels"><span>今日低 ${lowNum}</span><span>現價 ${cur}</span><span>今日高 ${highNum}</span></div>`;
+            html += `<div class="psc-bar-wrap">`;
+            html += `<div style="position:absolute; left:${lowPct}%; width:${rangeWidthPct}%; height:100%; background:${dirColor}; border-radius:3px; z-index:2;"></div>`;
+            html += `<div class="psc-bar-dot" style="left:${curPct}%; background:${dirColor}; border:2px solid #ffffff; box-shadow:0 0 8px ${dirGlow};" title="現價 ${cur}"></div>`;
+            html += `</div>`;
+          }
+
+          if (s.notes) html += `<div class="psc-dist-info">${esc(s.notes)}</div>`;
+          html += `<div class="psc-footer-actions"><span class="card-edit-hint" style="font-size:0.74rem; color:#64748b;">點擊卡片修改撐/壓/目標</span><a href="https://tw.stock.yahoo.com/quote/${encodeURIComponent(s.code)}.TW" target="_blank" class="link-quote-btn" onclick="event.stopPropagation()">🔗 Yahoo 走勢 ↗</a></div>`;
+          html += `</div>`;
+          return html;
+        };
+
+        const todayContainer = document.getElementById('todayCardsContainer');
+        if (todayContainer) {
+          todayContainer.innerHTML = db.stocks.length === 0
+            ? '<div style="text-align:center; color:var(--text-muted); padding:30px;">目前尚無追蹤標的</div>'
+            : db.stocks.map(renderProStockCard).join('');
+        }
+
+        const aiContainer = document.getElementById('aiListDisplay');
+        if (aiContainer) {
+          aiContainer.innerHTML = db.ai.length === 0
+            ? '<li class="bullet-item" style="color:var(--text-muted);">點擊此處新增 AI 分析...</li>'
+            : db.ai.map(item => `<li class="bullet-item">${esc(getItemText(item))}</li>`).join('');
+        }
+
+        const riskContainer = document.getElementById('riskListDisplay');
+        if (riskContainer) {
+          riskContainer.innerHTML = db.risks.length === 0
+            ? '<li class="bullet-item" style="color:var(--text-muted);">點擊此處新增風險要點...</li>'
+            : db.risks.map(item => `<li class="bullet-item">${esc(getItemText(item))}</li>`).join('');
+        }
+        applyReadOnlyModeUi();
+      } catch (err) {
+        console.error("renderAll error:", err);
+      }
+    }
+
+    const sessionDeletedIds = new Set();
+    function trackDeletedId(id) {
+      if (!id) return;
+      sessionDeletedIds.add(String(id));
+      db.deletedIds = db.deletedIds || [];
+      if (!db.deletedIds.includes(String(id))) db.deletedIds.push(String(id));
+    }
+    function getItemTimestampMs(item) {
+      if (!item || typeof item !== 'object') return 0;
+      const ms = Number(item.updatedAtMs || 0);
+      if (ms > 0) return ms;
+      const t = Date.parse(String(item.updatedAt || item.createdAt || ''));
+      return isNaN(t) ? 0 : t;
+    }
+    function hasWriteToken() {
+      const gistId = (localStorage.getItem('wr_gist_id') || document.getElementById('cfgGistId')?.value || '').trim();
+      const token = (localStorage.getItem('wr_github_token') || document.getElementById('cfgToken')?.value || '').trim();
+      return Boolean(gistId && token);
+    }
+    function applyReadOnlyModeUi() {
+      const canEdit = hasWriteToken();
+      document.body?.classList.toggle('read-only-mode', !canEdit);
+      const fab = document.getElementById('fabMainBtn');
+      const bcBtn = document.querySelector('.brand .tool-btn');
+      if (fab) {
+        const onEditableTab = document.getElementById('viewRadar')?.classList.contains('active') || document.getElementById('viewToday')?.classList.contains('active');
+        fab.style.display = (canEdit && onEditableTab) ? 'flex' : 'none';
+      }
+      if (bcBtn) bcBtn.style.display = canEdit ? 'inline-flex' : 'none';
+      document.querySelectorAll('#viewRadar .card-edit-hint').forEach(el => { el.style.display = canEdit ? 'inline' : 'none'; });
+    }
+    async function pullFromCloud() {
+      const gistId = (localStorage.getItem('wr_gist_id') || document.getElementById('cfgGistId')?.value || '').trim();
+      const token = (localStorage.getItem('wr_github_token') || document.getElementById('cfgToken')?.value || '').trim();
+      if (!gistId) { updateSyncIndicator('yellow', '未設定 Gist ID（本機單機模式）'); applyReadOnlyModeUi(); return; }
+      try {
+        const headers = { 'Accept': 'application/vnd.github.v3+json' };
+        if (token) headers['Authorization'] = token.startsWith('github_pat_') ? ('Bearer ' + token) : ('token ' + token);
+        const res = await fetch(`https://api.github.com/gists/${gistId}?t=${Date.now()}`, { cache: 'no-store', headers });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        const fileObj = data.files[GIST_FILENAME] || Object.values(data.files)[0];
+        if (fileObj?.content) {
+          const parsed = JSON.parse(fileObj.content);
+          db = Object.assign({}, DEFAULT_DATA, db, parsed);
+          localStorage.setItem('wind_radar_local_db', JSON.stringify(db));
+        }
+        updateSyncIndicator('green', token ? '已連線並同步雲端 Gist' : '唯讀瀏覽模式');
+        renderAll();
+      } catch (err) {
+        updateSyncIndicator('red', '同步失敗：' + err.message);
+      }
+    }
+    async function pushToCloud() {
+      try { localStorage.setItem('wind_radar_local_db', JSON.stringify(db)); } catch (e) {}
+      const gistId = (localStorage.getItem('wr_gist_id') || document.getElementById('cfgGistId')?.value || '').trim();
+      const token = (localStorage.getItem('wr_github_token') || document.getElementById('cfgToken')?.value || '').trim();
+      if (!gistId || !token) return;
+      try {
+        await fetch(`https://api.github.com/gists/${gistId}`, {
+          method: 'PATCH',
+          headers: {
+            'Authorization': token.startsWith('github_pat_') ? ('Bearer ' + token) : ('token ' + token),
+            'Accept': 'application/vnd.github.v3+json',
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({ files: { [GIST_FILENAME]: { content: JSON.stringify(db, null, 2) } } })
+        });
+        showToast('已同步至雲端');
+      } catch (e) {}
+    }
+    function updateSyncIndicator(status, msg) {
+      const dot = document.getElementById('syncDot');
+      const label = document.getElementById('syncStatusLabel');
+      if (dot) dot.className = 'dot ' + status;
+      if (label) label.textContent = msg;
+    }
+    async function saveSettings() {
+      const gistId = document.getElementById('cfgGistId').value.trim();
+      const token = document.getElementById('cfgToken').value.trim();
+      localStorage.setItem('wr_gist_id', gistId);
+      if (token) localStorage.setItem('wr_github_token', token);
+      else localStorage.removeItem('wr_github_token');
+      closeModal('settingsModal');
+      applyReadOnlyModeUi();
+      await pullFromCloud();
+    }
+    function exportBackup() {
+      const blob = new Blob([JSON.stringify(db, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = '風大雷達備份_' + currentDate + '.json';
+      a.click();
+    }
+    function init() {
+      try {
+        const local = localStorage.getItem('wind_radar_local_db');
+        if (local) db = Object.assign({}, DEFAULT_DATA, JSON.parse(local));
+      } catch (e) {}
+      const savedGist = localStorage.getItem('wr_gist_id');
+      const savedToken = localStorage.getItem('wr_github_token');
+      if (savedGist && document.getElementById('cfgGistId')) document.getElementById('cfgGistId').value = savedGist;
+      if (savedToken && document.getElementById('cfgToken')) document.getElementById('cfgToken').value = savedToken;
+      if (document.getElementById('newStockDate')) document.getElementById('newStockDate').value = getTodayStr();
+      renderAll();
+      pullFromCloud();
+      applyReadOnlyModeUi();
+    }
+    window.onload = init;
+  </script>
+</body>
+</html>
